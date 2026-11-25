@@ -76,11 +76,11 @@ AKSクラスタでクラウドIDを使用する場合は、ワークロードID�
 
 
 | `k8sTimeout`  a| 
-Kubernetes 操作のタイムアウト。
+Kubernetes操作のタイムアウト時間。秒単位の整数値で指定します。
 
 
 NOTE: その `k8sTimeout`パラメータはTrident のインストールにのみ適用されます。
-| `180sec` 
+| `180` 
 
 
 | `silenceAutosupport` | AutoSupportバンドルをNetAppに送信しない
@@ -148,7 +148,12 @@ Kubernetes API サーバーと通信するときにコントローラーが使�
 
 
 | `enableConcurrency`  a| 
-スループット向上のために Trident コントローラの同時操作を有効にします。サポートされているドライバーの詳細については、リンク： https://docs.netapp.com/us-en/trident/trident-use/controller-scalability.html#controller-scalability[Controller Scalability documentation] を参照してください。
+スループット向上のために Trident コントローラの同時操作を有効にします。
+
+
+WARNING: このオプションは、Trident のインストール時、または既存のデプロイメントを更新する際に、明示的に有効にする必要があります。
+
+サポートされているドライバーの詳細については、リンク先を参照してください：https://docs.netapp.com/us-en/trident/trident-use/controller-scalability.html#controller-scalability[コントローラーのスケーラビリティに関するドキュメント]
 | `enableCOSI` 
 
 

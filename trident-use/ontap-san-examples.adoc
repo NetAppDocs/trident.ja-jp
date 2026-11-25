@@ -152,7 +152,7 @@ NOTE: NVMe はONTAP REST API でのみサポートされ、ONTAPI (ZAPI) では�
 
  a| 
 `sanType`
-| iSCSI、 `nvme`NVMe/TCP、または `fcp`SCSI over Fibre Channel（FC；SCSI over Fibre Channel）に対してを選択します `iscsi`。 | `iscsi` 空白の場合 
+| iSCSIの場合は(`iscsi`、NVMe/TCPの場合は `nvme`、Fibre Channel（FC）経由のSCSIの場合は `fcp`を選択するために使用します。注： `ontap-san-economy`ドライバはiSCSIのみをサポートします(`iscsi`）。 | `iscsi` 空白の場合 
 
 
 | `formatOptions`  a| 
@@ -235,6 +235,9 @@ Active Directory (AD) 認証情報を使用してバックエンド SVM に対�
 | 'plitOnClone | 作成時にクローンを親からスプリットします | いいえ 
 
 
+| `cloneSplitDelay` | スナップショットの削除中にスナップショットをビジー状態にしているクローンの分割をTridentが開始するまでに待機する秒数です。デフォルトは `86400`秒（24時間）です。デフォルト値以上の場合、ONTAPが「snapshot busy」エラーを返すと、Tridentは5分から始まり最大1時間となる指数バックオフを適用します。間隔内の再試行ではONTAPを呼び出しません。 `86400`未満の場合、TridentはCSIの再試行ごとにONTAPを呼び出し、バックオフは使用しません。 | `86400` 
+
+
 | 「暗号化」 | 新しいボリュームで NetApp Volume Encryption（NVE）を有効にします。デフォルトは `false`です。このオプションを使用するには、クラスター上で NVE のライセンスを取得し、有効化する必要があります。バックエンドで NAE が有効になっている場合、Trident でプロビジョニングされたすべてのボリュームで NAE が有効になります。詳細については、次を参照してください：link:../trident-reco/security-reco.html["TridentとNVEおよびNAEとの連携"] | "false" *指定されている場合は、  `true` ASA r2 システムの場合*。 
 
 
@@ -242,6 +245,9 @@ Active Directory (AD) 認証情報を使用してバックエンド SVM に対�
 
 
 | 階層ポリシー | 階層化ポリシーは「なし」を使用します。*ASA r2 システムでは指定しないでください。* |  
+
+
+| `skipRecoveryQueue` | ボリュームの削除中は、ストレージ内のリカバリ キューをバイパスし、ボリュームを直ちに削除します。 | `""` 
 
 
 | `nameTemplate` | カスタムボリューム名を作成するためのテンプレート。 | "" 

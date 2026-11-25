@@ -40,48 +40,18 @@ NOTE: 必ず最新の Operator バージョンを選択してください。
 +
 image::../media/openshift-operator-03.png[インストール]
 
-. オペレーターの詳細を表示するには、「*オペレーターの表示*」をクリックします。
+. *View Operator*をクリックして、オペレーターの詳細を表示します。*Trident Orchestrator*タブを選択し、*Create instance*をクリックします。
+. 作成フォームで、*YAML ビュー* を選択し、UIが提供する `TridentOrchestrator`例を編集します。別の完全な構成に置き換えないでください。
 +
-image::../media/openshift-operator-07.png[インストール済み]
+並行処理を有効にするには、既存の `spec:`セクションの下に `enableConcurrency: true`を追加します：
 
-. *YAML ビュー* をクリックし、次の内容をフォームに貼り付けます。
 +
 [source, yaml]
 ----
-apiVersion: trident.netapp.io/v1
-kind: TridentOrchestrator
-metadata:
-  name: trident
-  namespace: openshift-operators
-spec:
-  IPv6: false
-  debug: false
-  nodePrep:
-  - iscsi
-  imageRegistry: ''
-  k8sTimeout: 180s
-  namespace: trident
-  silenceAutosupport: false
+  enableConcurrency: true
 ----
-+
-[NOTE]
-====
-UIにはデフォルトの例が表示されます。設定全体をコピーする代わりに、直接編集することもできます。
-
-====
 
 
-[NOTE]
-====
-オプション：並行処理を有効にする
-
-同時実行を有効にするには、次のフィールドを spec に追加します：
-
-[source, yaml]
-----
-enableConcurrency: true
-----
-====
 [NOTE]
 ====
 * Red Hat Enterprise Linux CoreOS（RHCOS）では iSCSI が有効化および構成されていません。

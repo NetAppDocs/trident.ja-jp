@@ -144,7 +144,9 @@ ClientID
 | ONTAP  a| 
 clientPrivateKey
  a| 
-クライアント秘密鍵の Base64 エンコード値。証明書ベースの認証に使用されます
+クライアント秘密キーの Base64 エンコードされた値。証明書ベースの認証に使用されます。
+
+証明書ベースの認証を使用する場合は、 `spec.credentials`を通じてこの Secret を参照することに加えて、 `TridentBackendConfig` spec に `clientCertificate`パラメータも含めてください。信頼された CA を使用する場合は、バックエンド spec に `trustedCACertificate`も含めてください。詳細については、link:ontap-san-prep.html#enable-certificate-based-authentication["証明書ベースの認証の有効化"]を参照してください。
 
 
 

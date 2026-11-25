@@ -257,7 +257,12 @@ WARNING: values.yamlファイルからデフォルトのアフィニティを削
 
 
 | `enableConcurrency`  a| 
-スループット向上のために Trident コントローラの同時操作を有効にします。サポートされているドライバーの詳細については、リンク： https://docs.netapp.com/us-en/trident/trident-use/controller-scalability.html#controller-scalability[Controller Scalability documentation] を参照してください。
+スループット向上のために Trident コントローラの同時操作を有効にします。
+
+
+WARNING: このオプションは、Trident のインストール時、または既存のデプロイメントを更新する際に、明示的に有効にする必要があります。
+
+サポートされているドライバーの詳細については、リンク先を参照してください：https://docs.netapp.com/us-en/trident/trident-use/controller-scalability.html#controller-scalability[コントローラーのスケーラビリティに関するドキュメント]
 | いいえ 
 
 

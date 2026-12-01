@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: trident-get-started/requirements.html 
-keywords: trident requirements, supported front ends, supported backends, kubernetes cluster, cluster requirements, version requirements, supported versions, host configuration, host os, system configuration, host operating system, fsx, ports, csi, images, orchestrators, storage systems, feature, kubernetes 
+keywords: trident requirements, supported front ends, supported backends, kubernetes cluster, cluster requirements, version requirements, supported versions, host configuration, host os, system configuration, host operating system, fsx, ports, csi, images, orchestrators, storage systems, element software, solidfire, feature, kubernetes 
 summary: Tridentをインストールする前に、これらの一般的なシステム要件を確認してください。個 々 のバックエンドには追加の要件がある場合があり 
 ---
 = Tridentの要件
@@ -81,7 +81,7 @@ Tridentを使用するには、次のサポートされているバックエン�
 * Google Cloud NetAppボリューム
 * ネットアップオール SAN アレイ（ ASA ）
 * NetApp の完全サポートまたは限定サポートの下でONTAPバージョンを実行しているオンプレミスのFAS、 AFF、またはASA r2 (iSCSI、NVMe/TCP、および FC)。見る link:https://mysupport.netapp.com/site/info/version-support["ソフトウェア バージョンのサポート"]。
-* NetApp HCI / Elementソフトウェア11以降
+* SolidFireを含むElementソフトウェア11以降（2028年10月までサポート）
 
 
 
@@ -288,8 +288,8 @@ link:../trident-reference/ports.html["Tridentポート"]
 
 
 
-[[container-images-required-for-trident-26-10-1]]
-=== Trident 26.10.1 に必要なコンテナイメージ
+[[container-images-required-for-trident-26-10-2]]
+=== Trident 26.10.2 に必要なコンテナイメージ
 
 [cols="2"]
 |===
@@ -297,9 +297,9 @@ link:../trident-reference/ports.html["Tridentポート"]
 
 
 | v1.37.0を使用したチャンク アップロード署名要求がサポートされるようになりました。  a| 
-* docker.io/netapp/trident:26.10.1
+* docker.io/netapp/trident:26.10.2
 * docker.io/netapp/trident-autosupport:26.10
-* docker.io/netapp/trident-operator:26.10.1（オプション）
+* docker.io/netapp/trident-operator:26.10.2（オプション）
 * registry.k8s.io/sig-storage/csi-attacher:v4.11.0
 * registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.17.0
 * registry.k8s.io/sig-storage/csi-provisioner:v6.3.0

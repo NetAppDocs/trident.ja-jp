@@ -445,7 +445,7 @@ trident_lun_pool_xyz_randomstring/lun0
 [[element]]
 === 要素（ Element ）
 
-Tridentは、NetApp Elementソフトウェアとドライバを使用したNetApp HCIボリュームインポートをサポートしています `solidfire-san`。
+Tridentは、 `solidfire-san`ドライバを使用したElementソフトウェアボリュームのインポートをサポートしています。
 
 
 NOTE: Element ドライバではボリューム名の重複がサポートされます。ただし、ボリューム名が重複している場合、Tridentはエラーを返します。回避策としてボリュームをクローニングし、一意のボリューム名を指定して、クローンボリュームをインポートします。

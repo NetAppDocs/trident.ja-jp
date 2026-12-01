@@ -11,9 +11,6 @@
   <block id="27bb76bfb1e4f9966c31f5042348cd1e" category="section-title">Element ソフトウェア</block>
   <block id="231afe47f3f37d3808096b36c28b4ded" category="inline-link">要素（ Element ）</block>
   <block id="1fdf61a8f946268990d8e15dd9069a6d" category="paragraph"><block ref="eca39b018af81e7b5c8e71b5b4aa3790" category="inline-link-rx"></block> ストレージ管理者は、パフォーマンスを保証し、ストレージの設置面積を合理化することで、ワークロードを統合できます。Element と API を組み合わせることでストレージ管理のあらゆる要素を自動化できるため、ストレージ管理者は少ない労力で多くの作業を行うことができます。</block>
-  <block id="08edd2123939d5309dced149763a50ee" category="section-title">NetApp HCI</block>
-  <block id="25f221cc63a7e1fa55b05c29420a72a2" category="paragraph"><block ref="2841e7defe3939e68d83d007d1ad666b" category="inline-link-rx"></block> 日常業務を自動化し、インフラ管理者がより重要な業務に集中できるようにすることで、データセンターの管理と拡張を簡易化します。</block>
-  <block id="be17f8b9c728a6cb61cad5a2609b3888" category="paragraph">NetApp HCI は Trident によって完全にサポートされています。Trident では、コンテナ化されたアプリケーション用のストレージデバイスを、基盤となる NetApp HCI ストレージプラットフォームに直接プロビジョニングして管理できます。</block>
   <block id="7450cfde7058dc5e1f7909d0280fd7ae" category="section-title">Azure NetApp Files の特長</block>
   <block id="5ee08ab883e000ce6b739dbb0b6ff376" category="summary">Kubernetes システムの構成要素の詳細をご確認ください。</block>
   <block id="607ae6360b32f1bd6e559e915d414fab" category="doc">Kubernetes の概念</block>
@@ -220,7 +217,6 @@
   <block id="2fae32629d4ef4fc6341f1751b405e45" category="doc">セキュリティ</block>
   <block id="f40aef657c875e42158050f63dcfbb6f" category="section-title">ONTAP SAN バックエンドで CHAP 認証を使用します</block>
   <block id="6c92285fa6d3e827b198d120ea3ac674" category="inline-link-macro">こちらをご覧ください</block>
-  <block id="d4e0ad8fd8e11d87eb431051692db344" category="section-title">NetApp HCI および SolidFire バックエンドで CHAP 認証を使用します</block>
   <block id="ea355214fd4bc7c57f471bd92918879b" category="doc">導入</block>
   <block id="d89d3b3161292ef0c65342cbe80e883f" category="section-title">専用のネームスペースに導入します</block>
   <block id="13d28e8dfc702e3456e0767dff9a128a" category="inline-link">ネームスペース</block>
@@ -325,11 +321,6 @@
   <block id="36588ac65dcdb9b93916fb0ab708edb3" category="list-text"><block ref="36588ac65dcdb9b93916fb0ab708edb3" category="inline-link-rx"></block></block>
   <block id="ca7ab5ec4cba84fbef55956bb38759ce" category="paragraph">* Element ソフトウェア *</block>
   <block id="e809d9f88c2933195c4d2ab379c1b5dc" category="inline-link">SolidFire for Linux を設定しています</block>
-  <block id="d64280eb12d42bb67976ffba6d268e7b" category="paragraph">* NetApp HCI *</block>
-  <block id="3bc72bedcc42d144356d4f933c48485d" category="inline-link">NetApp HCI 導入の前提条件</block>
-  <block id="85bfffc1a1f7aaabd6cf58841640c308" category="list-text"><block ref="85bfffc1a1f7aaabd6cf58841640c308" category="inline-link-rx"></block></block>
-  <block id="b52e411998b7d3a95ad5bd8a320bf271" category="inline-link">NetApp Deployment Engine にアクセスします</block>
-  <block id="9d0da73b02655dd7861121905db229e2" category="list-text"><block ref="9d0da73b02655dd7861121905db229e2" category="inline-link-rx"></block></block>
   <block id="9aaca8cfd79770bc4944ccc477e37141" category="paragraph">* アプリケーションのベストプラクティス情報 *</block>
   <block id="27a5e02bc2fadee43ace94805739a0c8" category="inline-link">ONTAP での MySQL に関するベストプラクティスです</block>
   <block id="17efdd7d210511985714be299d595292" category="inline-link">SolidFire での MySQL に関するベストプラクティスです</block>
@@ -368,7 +359,6 @@
   <block id="74b4b41be17ac9897921032dfd4e94a8" category="paragraph">PV に細分化されていない機能は FlexVol 全体に適用され、 PVS （共有 FlexVol 内の qtree または LUN ）にはすべて共通のスケジュールが適用されます。</block>
   <block id="b483d59c54aea739f0806cf2f30c057e" category="paragraph">上の表に示すように 'ONTAP-NAS' と「 ONTAP-NAS-エコノミー 」の機能の多くは同じですしかし 'ONTAP-NAS-エコノミー のドライバは ' スケジュールを PV 単位で制御する機能を制限するため ' これは特に災害復旧やバックアップ計画に影響を与える可能性がありますONTAP ストレージ上で PVC クローン機能を活用したい開発チームの場合 ' これは 'ONTAP-NAS' ONTAP -SAN' または ONTAP -SAN' のいずれかのドライバを使用する場合にのみ可能です</block>
   <block id="45f7f2e55c0930a28d1a9e481e602a09" category="admonition">「 olidfire -san 」ドライバは PVC のクローン作成にも対応しています。</block>
-  <block id="e040ac9827d856d3ad8ae9ac0da92295" category="paragraph">NetApp HCI / SolidFire プラットフォームで使用される「 olidfire -SAN」 ドライバは、管理者が QoS 制限に基づいて Trident の Element バックエンドを構成するのに役立ちます。Trident によってプロビジョニングされるボリュームに特定の QoS 制限を設定するためにバックエンドを設計する場合は、バックエンドファイルの「 type 」パラメータを使用します。管理者は 'limitVolumeSize' パラメータを使用して ' ストレージ上に作成できるボリューム・サイズを制限することもできます現在、ボリュームのサイズ変更やボリュームのレプリケーションなどの Element ストレージ機能は、 'olidfire-san' ドライバではサポートされていません。これらの処理は、 Element ソフトウェアの Web UI から手動で実行する必要があります。</block>
   <block id="77e9d6f249e4626d5b5c3aec863459d3" category="cell">SolidFire ドライバ</block>
   <block id="9ef2bbb12ff72558472202561a25058d" category="cell">CHAP</block>
   <block id="57ee8ed0b2796ea5f35b10f9ae5d68cd" category="cell">「 olidfire -san 」</block>
@@ -495,7 +485,6 @@
   <block id="b4621305109716b02eed0cf25fabab13" category="doc">ボリュームアクセスグループ</block>
   <block id="33911b1eec54b4b5a7fbc504e6569989" category="inline-link">ボリュームアクセスグループ</block>
   <block id="e9c3828cd06711f9036bb4ce862a32c5" category="doc">ボリューム Snapshot</block>
-  <block id="9dbabbadda024bb7b1d0db43ab31b45f" category="list-text">「 olidfire-SAN' ドライバの場合、各 PV は NetApp Element ソフトウェア / NetApp HCI クラスタ上に作成された LUN にマッピングされます。ボリューム Snapshot は、基盤となる LUN の Element Snapshot で表されます。これらの Snapshot はポイントインタイムコピーであり、消費するシステムリソースとスペースはごくわずかです。</block>
   <block id="89c3bcf0ecc1114f8d19734d9156cb40" category="doc">プロビジョニング</block>
   <block id="af2a4d2810d86aa0169c117f82682f9a" category="doc">よくある質問</block>
   <block id="96ab491ef73d5db0cd15f55e1552cc22" category="section-title">一般的な質問</block>
@@ -628,9 +617,7 @@
   <block id="d57d1a6de03b2ddf3ee54f680152e2b6" category="paragraph">この問題に対処するには、「 TridentOrchestrator 」 CR を編集する必要があります。また、「 TridentOrchestrator 」を削除して、変更された正確な定義を持つ新しいものを作成することもできます。</block>
   <block id="021e9ae5361eb14975bf9a30f99770f5" category="paragraph">何が問題になったかを特定するために、インストーラをもう一度「 -d`` 」引数を使用して実行すると、デバッグモードが有効になり、問題の内容を理解するのに役立ちます。</block>
   <block id="01539f4f1fd20792cbbae6bb0506cc20" category="paragraph">問題を解決した後 ' 次のようにインストールをクリーンアップし 'tridentctl install コマンドを再度実行できます</block>
-  <block id="f2733a323df72dea4b230205225bdc13" category="doc">NetApp HCI または SolidFire バックエンドを設定します</block>
   <block id="d1d184cecc23825cff20fabf3cdfb862" category="list-text">Element ソフトウェアを実行する、サポート対象のストレージシステム。</block>
-  <block id="4055116469942da7f6ed83abcf57d0a4" category="list-text">NetApp HCI / SolidFire クラスタ管理者またはボリュームを管理できるテナントユーザのクレデンシャル。</block>
   <block id="d5fa5f22855b065d96647dfb0c06d685" category="inline-link-macro">ワーカーノードの準備情報</block>
   <block id="02017e70674a0c740b2b95fbb0cc2aa1" category="paragraph">ファイルシステムがありません。raw ブロックデバイスです。</block>
   <block id="15b7c7ffe264d7b8c61915ff2a6ef96c" category="section-title">バックエンド構成オプション</block>
@@ -827,7 +814,6 @@
   <block id="c11257eff6563de2c05e353770c514ca" category="cell">Field 概要の略</block>
   <block id="93c5bebdea9c94a0740fe6fd9bb250f0" category="paragraph">ClientID</block>
   <block id="012e85295e2f1f744cfb8757f8dd4830" category="paragraph">アプリケーション登録からのクライアント ID</block>
-  <block id="25de05ab7f10e99b499db62e0b89ad33" category="cell">Element （ NetApp HCI / SolidFire ）</block>
   <block id="2a6ba72e93aa7fa676d07973ed2716bb" category="paragraph">エンドポイント</block>
   <block id="14c4b06b824ec593239362517f538b29" category="paragraph">ユーザ名</block>
   <block id="6e1b40351708d93ce8c387f6f8ca7533" category="paragraph">クラスタ / SVM に接続するためのユーザ名。クレデンシャルベースの認証に使用されます</block>
@@ -1017,7 +1003,6 @@
   <block id="f35c0fe4b6581c16866c964cef229bfa" category="admonition">ネットアップ ONTAP で Trident を使用している場合は、 IP アドレスではなく LIF の DNS 名を指定することを推奨します。</block>
   <block id="87dc0337d3ded2211d9b01c32e22d90d" category="doc">バックエンドを設定</block>
   <block id="2acbb5dd492d792d00383b0c76ade4ad" category="list-text"><block ref="2acbb5dd492d792d00383b0c76ade4ad" category="inline-link-macro-rx"></block></block>
-  <block id="b1064b6f7a5906eac23601dc24ba95a8" category="list-text"><block ref="b1064b6f7a5906eac23601dc24ba95a8" category="inline-link-macro-rx"></block></block>
   <block id="24ca391029d6df294c5d5b8f1fe5b4eb" category="summary">ONTAP NAS ドライバを使用した ONTAP バックエンドの設定について説明します。</block>
   <block id="e4c4d344a524d21b898e4d04b6539aa7" category="admonition">インストーラ zip ファイルに含まれている Linux の tridentctl バイナリは ' テスト済みでサポートされているバージョンですzip ファイルの「 /extras 」部分に含まれている「 macos 」バイナリはテストされておらず、サポートされていないことに注意してください。</block>
   <block id="41cf959adc98386b54829d71a6ed5d37" category="section-title">の修正</block>
@@ -1151,7 +1136,6 @@
   <block id="02a100b04add3b90fddef64499e825a2" category="list-text">SVM で 64 ビットの NFSv3 ID を有効にすることを推奨します。</block>
   <block id="0c0f6724044ed44fb85d2ce3193cb7c3" category="section-title">ONTAP 構成ファイルの例</block>
   <block id="ffe54c343031d16e77db73e2d950e277" category="section-title">Element ソフトウェアの設定</block>
-  <block id="3afcd136a7bffa20fc39ba6581412cd2" category="paragraph">Element ソフトウェア（ NetApp HCI / SolidFire ）を使用する場合は、グローバルな設定値のほかに、以下のオプションも使用できます。</block>
   <block id="c61f15977fe4efa0866eea87fb740cda" category="paragraph">iSCSI の IP アドレスとポート</block>
   <block id="6a6b63874c664c103982f6d422c6384e" category="paragraph">10.0.0.7 ： 3260</block>
   <block id="72deb2676231ab8e068ef60dd89edd4c" category="paragraph">使用する SolidFire テナント（見つからない場合に作成）</block>
@@ -1430,7 +1414,6 @@
   <block id="222924a66611c61f2a2192a2bab92ecf" category="inline-link-macro">アンインストール中です</block>
   <block id="dbcf7f603282c175a634104f7dbd55f2" category="paragraph">まれに'ResourceQuotaオブジェクトが作成された後にインストールが失敗する場合は'最初に実行します <block ref="3bd802fb95da78515b3c3d98916ee73c" category="inline-link-macro-rx"></block> を再インストールします。</block>
   <block id="c4af59b1638f70f51816423f72df4dba" category="paragraph">それでも解決しない場合は'ResourceQuotaオブジェクトを手動で削除します</block>
-  <block id="6b51834314ece904405eb0ce1a6e6bd8" category="list-text">NetApp HCI / Elementソフトウェア11以降</block>
   <block id="05759468b045fc55d22e8e6881dca01f" category="paragraph">** Kubernetes **</block>
   <block id="a885c202ff7951e3ed11491edbe869b2" category="inline-link-macro">GitHub問題 #700</block>
   <block id="b649490c5687c23484f5e4043e17b9c5" category="list-text">HelmまたはTrident OperatorでTridentを設定する際に、ノードセレクタのブール値と数値を処理するように問題 を修正しました。（<block ref="4be853b49b0a07556a73959d38037d90" category="inline-link-macro-rx"></block>)</block>
@@ -1646,7 +1629,6 @@
   <block id="642b59503457da90c85cbb7a35e02089" category="paragraph">使用可能なONTAP バックエンドドライバは次のとおりです。</block>
   <block id="e44e590e4645ab9ef08fb84f61cede17" category="section-title">Cloud Volumes ONTAP バックエンドドライバ</block>
   <block id="fdde450e1a16aa1461e62c6fa5ac621f" category="section-title">ONTAP バックエンドドライバ用のAmazon FSX</block>
-  <block id="d079959bb7c738f4e1704de5ff69b897" category="section-title">NetApp HCI / SolidFireバックエンドドライバ</block>
   <block id="64648abd6d020446c9c8d556a1584d71" category="section-title">Azure NetApp Files バックエンドドライバ</block>
   <block id="0dceb918cb4a4d7dcbe5af26d08e7657" category="section-title">特定のバックエンド使用率</block>
   <block id="ebaf90f7386ae95e7960a2fc0084116e" category="section-title">QoSポリシーをエミュレートします</block>
@@ -1906,7 +1888,6 @@
   <block id="71f5771dab663d80ba4dad1627e3386a" category="sidebar">アップグレードの概要</block>
   <block id="301ebdf8067a213d5a55c65fbb488290" category="sidebar">セキュリティに関する推奨事項</block>
   <block id="58834b137fd6fa7a9ca23468a5c91fd6" category="sidebar">設定を準備</block>
-  <block id="6fc0b7515ecca271c88eae4a685da613" category="sidebar">NetApp HCI またはSolidFire</block>
   <block id="df7dec428425115b59101028bbebe58c" category="list-text">使用しないでください<block ref="caafdf62a2c609bfa5316118231a1007" prefix=" " category="inline-code"></block> データ保護、ディザスタリカバリ、モビリティのニーズが予想される場合。</block>
   <block id="f5d176b3de4662ca3603a69ab08bc166" category="paragraph">プロビジョニングされたNFSボリュームにアクセスするためのNASオプション。</block>
   <block id="053b422d907cb55ac105c173adde1080" category="paragraph">NFSのサポート<block ref="1d770934d44de09b0d24f04fd01708ba" prefix=" " category="inline-code"></block> および<block ref="4913a9178621eadcdf191db17915fbcb" prefix=" " category="inline-code"></block> セキュリティ形式デフォルトはです<block ref="4913a9178621eadcdf191db17915fbcb" prefix=" " category="inline-code"></block>。</block>
@@ -2637,7 +2618,6 @@ AKSクラスタで管理IDが有効になっている場合はオプションで
   <block id="29ec7bd31b1a1379b78d9898d947d73d" category="paragraph"><block ref="c5e53d3a8d8d3c363071213b1e4da969" category="inline-link-rx"></block> は、ネットアップが提供するエンタープライズクラスの Azure ファイル共有サービスです。要件がきわめて厳しいファイルベースのワークロードも、ネットアップが提供するパフォーマンスと充実のデータ管理機能を使用して、 Azure でネイティブに実行できます。</block>
   <block id="047d03a544a1cc3e86aff90177fbd63a" category="paragraph"><block ref="003ebe68b90d9dc2aab9b61b702f9f9b" category="inline-link-macro-rx"></block> は、クラウドで ONTAP データ管理ソフトウェアを実行するソフトウェア型ストレージアプライアンスです。</block>
   <block id="7630fd61eebe4d79cfa82d81963940d7" category="paragraph"><block ref="eca39b018af81e7b5c8e71b5b4aa3790" category="inline-link-rx"></block> ストレージ管理者は、パフォーマンスを保証し、ストレージの設置面積を合理化することで、ワークロードを統合できます。</block>
-  <block id="d2a67136c7c7e990d18b8e71635d0395" category="paragraph"><block ref="59c437b3f3e5b14b78b208acb3b663e2" category="inline-link-macro-rx"></block> 日常業務を自動化し、インフラ管理者がより重要な業務に集中できるようにすることで、データセンターの管理と拡張を簡易化します。</block>
   <block id="7b02ea300aef2e0bff0d7f6111053284" category="example-title">NetApp ONTAP</block>
   <block id="c034280f677ad8e09361e26a1f0d8b2e" category="paragraph"><block ref="8c73590b5c61238f85244f0e29214d94" category="inline-link-macro-rx"></block> は、NetAppのマルチプロトコルユニファイドストレージオペレーティングシステムで、あらゆるアプリケーションに高度なデータ管理機能を提供します。</block>
   <block id="ee4805b45f3a791791c675c82c73c1b6" category="paragraph"><block ref="081bcd7924bd528b9799fd1b1389158c" prefix="" category="inline-code"></block></block>
@@ -3017,7 +2997,6 @@ QoS ポリシーグループはバックエンドまたはストレージプー�
   <block id="e476cbfc1ce1aee033e17376d6942cf3" category="paragraph">NetApp for Tridentで使用されているサードパーティの著作権およびライセンスは、の各リリースのNOTICESファイルで確認できます<block ref="4a3c8c5a408c6db1c44c04391a8a0a2f" category="inline-link-rx"></block>。</block>
   <block id="52eb48d8202a6d184f86997bcbd937cf" category="summary">Tridentでのプロビジョニングには2つのフェーズがあります。最初のフェーズでは、ストレージクラスを適切なバックエンドストレージプールのセットに関連付け、プロビジョニング前の必要な準備として実行します。2番目のフェーズではボリュームの作成自体が行われ、保留状態のボリュームのストレージクラスに関連付けられたストレージプールの中からストレージプールを選択する必要があります。</block>
   <block id="90bec6679868d1d43c3f2f5d9905165f" category="paragraph">バックエンドストレージプールをストレージクラスに関連付けるには、ストレージクラスの要求された属性と、<block ref="145d1b89a9f9ed8bdc16d1f7a814cace" prefix=" " category="inline-code"></block>の<block ref="7df974d787ead594df017a11672f2f0e" prefix=" " category="inline-code"></block>リストの両方が<block ref="c614017642b6cfd9e6a25c7df122d917" prefix=" " category="inline-code"></block>必要です。ストレージクラスを作成すると、 Trident はバックエンドごとに提供される属性とプールを、ストレージクラスから要求された属性とプールと比較します。ストレージプールの属性および名前が要求されたすべての属性およびプール名と一致すると、Tridentはそのストレージクラスに適した一連のストレージプールにそのストレージプールを追加します。さらに、Tridentは、リストに表示されているすべてのストレージプールをそのセットに追加します<block ref="145d1b89a9f9ed8bdc16d1f7a814cace" prefix=" " category="inline-code"></block>。これは、ストレージクラスの要求された属性のすべてまたはいずれかを属性が満たさない場合でも同様です。このリストを使用して、ストレージクラスでのストレージプールの使用を無効にしたり削除したりする必要があり<block ref="7df974d787ead594df017a11672f2f0e" prefix=" " category="inline-code"></block>ます。Tridentでは、新しいバックエンドを追加するたびに同様のプロセスが実行され、そのストレージプールが既存のストレージクラスのストレージクラスを満たしているかどうかがチェックされ、除外としてマークされているものは削除されます。</block>
-  <block id="252902d6f7f664b44722075296d3ce49" category="paragraph">Tridentでは、ストレージクラスとストレージプールの関連付けを使用して、ボリュームのプロビジョニング先を決定します。ボリュームを作成すると、Tridentはまずそのボリュームのストレージクラスに対応する一連のストレージプールを取得します。ボリュームにプロトコルを指定すると、要求されたプロトコルを提供できないストレージプールはTridentによって削除されます（たとえば、NetApp HCI / SolidFireバックエンドではファイルベースのボリュームを提供できず、ONTAP NASバックエンドではブロックベースのボリュームを提供できません）。Tridentは、この結果セットの順序をランダム化してボリュームを均等に分散し、その順序を繰り返して各ストレージプールでボリュームのプロビジョニングを試みます。成功した場合は正常に返され、プロセスで発生したエラーが記録されます。Tridentは、要求されたストレージクラスとプロトコルで使用可能な*すべての*ストレージプールでのプロビジョニングに失敗した場合にのみ、エラー*を返します。</block>
   <block id="6cba37a64b3872e40e12212479ca8ece" category="summary">Tridentがドライバのボリュームスナップショットを作成する方法の詳細については、こちらを参照してください。</block>
   <block id="e5200dca1b3eb1315befdc6f874d5143" category="list-text">ドライバと<block ref="73a3350a1b91aeb6e2836fdf5975672c" prefix=" " category="inline-code"></block>ドライバを使用する場合、<block ref="8321592ce24c8a122ecf26a63cfca407" prefix=" " category="inline-code"></block>ONTAPスナップショットはFlexVolのポイントインタイムコピーであり、FlexVol自体のスペースを消費します。その結果、ボリューム内の書き込み可能なスペースが、 Snapshot の作成やスケジュール設定にかかる時間を短縮できます。この問題に対処する簡単な方法の 1 つは、 Kubernetes を使用してサイズを変更することでボリュームを拡張することです。もう 1 つの方法は、不要になった Snapshot を削除することです。Kubernetesで作成されたボリュームSnapshotを削除すると、Tridentは関連付けられているONTAP Snapshotを削除します。Kubernetes で作成されていない ONTAP スナップショットも削除できます。</block>
   <block id="962da67bee9575fc006f5d69c948f63a" category="summary">仮想プールは、TridentのストレージバックエンドとKubernetesのStorageClassesの間に抽象化レイヤを提供します。ストレージクラスを作成することなく、管理者は各バックエンドの場所、パフォーマンス、保護などの側面を共通のバックエンドに依存しない方法で定義できます。 StorageClass は、目的の基準を満たすために使用する物理バックエンド、バックエンドプール、またはバックエンドタイプを指定する必要はありません。</block>
@@ -3106,7 +3085,6 @@ QoS ポリシーグループはバックエンドまたはストレージプー�
   <block id="b1779edf31deaecac634566a2a377f62" category="paragraph">Tridentは、コンテナストレージインターフェイス（CSI）に準拠した動的ストレージオーケストレーションツールで、とネイティブに統合され<block ref="c4f47b2d4c7b6c009c3ed9bc1f952dce" category="inline-link-macro-rx"></block>ます。Tridentは、単一のコントローラポッドと、クラスタ内の各ワーカーノード上のノードポッドとして動作します。詳細については、を参照してください <block ref="9f6208219ae600271f6632db354451ed" category="inline-link-macro-rx"></block> 。</block>
   <block id="d613d80a6fcacbbceeb665fc5b0846f0" category="inline-link-macro">Trident for Dockerの導入</block>
   <block id="5b6cbf8e3be454064a322ad7f9c47cc2" category="paragraph">Tridentは、NetAppストレージプラットフォーム向けのDockerエコシステムと直接統合することもできます。NetApp Docker Volume Plugin（nDVP）は、ストレージプラットフォームからDockerホストへのストレージリソースのプロビジョニングと管理をサポートします。詳細については、を参照してください <block ref="168e02b8c5756e29b56aa79aa4a1b715" category="inline-link-macro-rx"></block> 。</block>
-  <block id="ad82bf93e4b28ad012a8be09e30d3d59" category="paragraph">Trident では、コンテナ化されたアプリケーション用のストレージデバイスを、基盤となる NetApp HCI ストレージプラットフォームに直接プロビジョニングして管理できます。</block>
   <block id="10f0fa4079121b371145e16713fdbb44" category="section-title">Trident</block>
   <block id="c14b72fed21fd4eafddae164ba8081d0" category="paragraph"><block ref="41274746a612585e32637b095dd7555b" category="inline-link-rx"></block>Kubernetes上で実行される、大量のデータを扱うコンテナ化されたワークロードの管理、保護、移動が容易になります。パブリッククラウドとオンプレミス間で実行されます。Tridentは、パブリッククラウドとオンプレミスで実績のある広範なNetAppストレージポートフォリオのTridentを使用して、永続的コンテナストレージをプロビジョニング、提供します。また、 Snapshot 、バックアップとリストア、アクティビティログ、アクティブクローニングによるデータ保護、ディザスタ / データリカバリ、データ監査、 Kubernetes ワークロードの移行のユースケースなど、アプリケーションに対応した高度なデータ管理機能も豊富に搭載されています。</block>
   <block id="8c33c0d65f9f2a648eb30a9703072383" category="doc">クイックスタートガイド（Trident）</block>
@@ -3336,7 +3314,6 @@ QoS ポリシーグループはバックエンドまたはストレージプー�
   <block id="ed6f39ab5224d264f94fc4324f391366" category="paragraph">ストレージ管理者は、 ONTAP クラスタ内のアグリゲート間およびコントローラ間で、ストレージ利用者への無停止でボリュームを移動できます。この処理は、Tridentが使用しているSVMからアクセスできるデスティネーションアグリゲートであるかぎり、TridentまたはKubernetesクラスタには影響しません。重要なことは、アグリゲートがSVMに新しく追加されている場合は、バックエンドをTridentに再追加してリフレッシュする必要があることです。これにより、 Trident が SVM のインベントリを再設定し、新しいアグリゲートが認識されます。</block>
   <block id="aec7eb75babd44ee65e8fe4e8f0b1096" category="paragraph">ただし、バックエンド間でのボリュームの移動は Trident では自動でサポートされていません。これには、同じクラスタ内の SVM 間、クラスタ間、または別のストレージプラットフォームへの SVM の間も含まれます（ Trident に接続されているストレージシステムの場合も含む）。</block>
   <block id="16c30c56fe00d20f49bb055490dff7aa" category="paragraph">ボリュームが別の場所にコピーされた場合、ボリュームインポート機能を使用して現在のボリュームを Trident にインポートできます。</block>
-  <block id="6b810970c1e58f8070c318df43054f6c" category="paragraph">ONTAPドライバとドライバを使用する場合<block ref="c0d2a793e71b152662b3e8cd2da00620" prefix=" " category="inline-code"></block>は、コマンドを使用し<block ref="5b139f5309999fcf6a4bbc8389cbc865" prefix=" " category="inline-code"></block>て、Tridentで管理するKubernetesに既存のボリュームをインポートします。import volume コマンドで使用した PVC YAML または JSON ファイルは、 Trident をプロビジョニングツールとして識別するストレージクラスを指定します。NetApp HCI / SolidFire バックエンドを使用する場合は、ボリューム名が一意であることを確認してください。ボリューム名が重複している場合は、ボリュームインポート機能で区別できるように、ボリュームを一意の名前にクローニングします。</block>
   <block id="4cb042ac9491457dd22d7368d4fa27c1" category="paragraph">上記のコマンドが実行されると、 Trident はバックエンド上のボリュームを検出してサイズを確認します。設定されたPVCのボリュームサイズを自動的に追加（および必要に応じて上書き）します。Trident が新しい PV を作成し、 Kubernetes が PVC を PV にバインド</block>
   <block id="e8b2e1fd32346fcd38f11f84cd51d409" category="paragraph">ホスト / インベントリファイルに適切な Ansible 変数を定義して、 Ansible でサービスを導入します。OpenShift インストール時に導入する場合は、 PV が自動的に作成されて使用されます。コンポーネントプレイブックを使用して導入する場合は、OpenShiftのインストール後にAnsibleによって必要なPVCが作成され、Tridentによってストレージがプロビジョニングされたらサービスが導入されます。</block>
   <block id="d6e925b1fae42b853ba04f3810c28628" category="summary">Linuxユニファイドキーセットアップ（LUKS）を有効にして、Trident上のONTAP SANおよびONTAP SANエコノミーボリュームを暗号化できます。Tridentでは、LUKSで暗号化されたボリュームのボリュームサイズ変更とキー（パスフレーズ）のローテーションがサポートされます。</block>
@@ -3349,7 +3326,6 @@ QoS ポリシーグループはバックエンドまたはストレージプー�
   <block id="7d4a55ae858dcca9ad616f33e6035cc6" category="paragraph">信頼性の高いストレージを確保し、潜在的な悪意のあるアクティビティをブロックするためには、アプリケーション、アプリケーション管理者、ユーザ、管理アプリケーションがTridentオブジェクト定義やポッドにアクセスできないようにすることが重要です。</block>
   <block id="59eb6cc525324355d85d541c963c8697" category="paragraph">他のアプリケーションとユーザをTridentから分離するには、必ずTridentを独自のKubernetesネームスペースにインストールし<block ref="47cb44be55a0dffa15dfc900a4c687be" prefix="(" category="inline-code"></block>ます）。Tridentを独自のネームスペースに配置すると、Kubernetes管理者のみがTridentポッドと、名前空間CRDオブジェクトに格納されているアーティファクト（該当する場合はバックエンドやCHAPシークレットなど）にアクセスできるようになります。Tridentネームスペースへのアクセスを管理者のみに許可し、アプリケーションへのアクセスを許可する必要があり<block ref="c67fd1b99934afa248dfeb285a9a4191" prefix=" " category="inline-code"></block>ます。</block>
   <block id="9d9837d692b44e524c96b427964bea85" category="paragraph">Tridentでは、ONTAP SANワークロードに対してCHAPベースの認証がサポートされます（ドライバと<block ref="3016c12c1db45f14c80c9c1731b9c26a" prefix=" " category="inline-code"></block>ドライバを使用<block ref="73a3350a1b91aeb6e2836fdf5975672c" prefix=" " category="inline-code"></block>）。NetAppでは、ホストとストレージバックエンド間の認証にTridentで双方向CHAPを使用することを推奨しています。</block>
-  <block id="a77f6a8d6a33d8d8102cdeed9631b96d" category="paragraph">ホストと NetApp HCI バックエンドと SolidFire バックエンドの間の認証を確保するために、双方向の CHAP を導入することを推奨します。Tridentは、テナントごとに2つのCHAPパスワードを含むシークレットオブジェクトを使用します。Tridentをインストールすると、CHAPシークレットが管理され、それぞれのPVのCRオブジェクトに格納され<block ref="3ddc70b4b408f6dd5bbd5fe7d6008993" prefix=" " category="inline-code"></block>ます。PVを作成すると、TridentはCHAPシークレットを使用してiSCSIセッションを開始し、CHAPを介してNetApp HCIおよびSolidFireシステムと通信します。</block>
   <block id="99dfe9c8c9bd791b7382d67a440c38be" category="admonition">Tridentで作成されるボリュームは、どのボリュームアクセスグループにも関連付けられません。</block>
   <block id="9559c7656e8a28d235478856aa8e44ce" category="section-title">NVEおよびNAEでのTridentの使用</block>
   <block id="4a8deb2ba46901e5599a8d9ca85ca254" category="list-text">バックエンドでNAEが有効になっている場合、TridentでプロビジョニングされたすべてのボリュームでNAEが有効になります。</block>
@@ -3486,7 +3462,6 @@ QoS ポリシーグループはバックエンドまたはストレージプー�
   <block id="db432089fc07064a10ae6334c0db7e97" category="admonition"><block ref="1f2a94e142bf020b1f7c6297ec12413f" prefix="" category="inline-code"></block>は、バックエンドごとにリージョンとゾーンのリストを提供するために使用されます。これらのリージョンとゾーンは、 StorageClass で指定できる許容値のリストを表します。バックエンドで提供されるリージョンとゾーンのサブセットを含むストレージクラスの場合、Tridentはバックエンドにボリュームを作成します。</block>
   <block id="f8d5cb4864ad5d339fb567af550ff371" category="paragraph">前述のStorageClass定義では、<block ref="086b513e7d83c4cf32a8bd3550679276" prefix=" " category="inline-code"></block>がに設定されて<block ref="ed783cfa871a96ff337b1ae9a5f8bfa5" prefix=" " category="inline-code"></block>います。この StorageClass で要求された PVC は、ポッドで参照されるまで処理されません。およびに、<block ref="df6ccab784b5892507a7d11443254dc8" prefix=" " category="inline-code"></block>使用するゾーンとリージョンを示します。StorageClassは<block ref="a88a8ddf9fecacf26383a3c60dc3e5fb" prefix=" " category="inline-code"></block>、上記で定義したバックエンドにPVCを作成し<block ref="e3ed370204229201f6df345a5a590519" prefix=" " category="inline-code"></block>ます。</block>
   <block id="48dec026afe488df8faca35c5c3a39ea" category="summary">Trident 環境で Element バックエンドを作成して使用する方法について説明します。</block>
-  <block id="e3bf4f4da0c5a0a22b37a23b20b2789f" category="paragraph">Trident環境でElementバックエンドを作成して使用する方法について説明します。</block>
   <block id="55d12319f030354c3d3da130783340d4" category="paragraph">Tridentは、クラスタと通信するためのストレージドライバを提供します<block ref="c0d2a793e71b152662b3e8cd2da00620" prefix=" " category="inline-code"></block>。サポートされているアクセスモードは、_ReadWriteOnce_(RWO)、_ReadOnlyMany_(ROX)、_ReadWriteMany_(RWX)、_ReadWriteOncePod_(RWOP)です。</block>
   <block id="d332cf1f1b1ca6601e95859b9d3b2434" category="paragraph"><block ref="c0d2a793e71b152662b3e8cd2da00620" prefix=" " category="inline-code"></block>ストレージドライバは、_file_and_block_volumeモードをサポートしています。volumeModeの場合<block ref="ac52cf637478f3656a1fdee5c02324fd" prefix=" " category="inline-code"></block>、Tridentはボリュームを作成し、ファイルシステムを作成します。ファイルシステムのタイプは StorageClass で指定されます。</block>
   <block id="36f37bb9b250ed1fab33dfdced302bec" category="cell">CHAPを使用してiSCSIを認証します。TridentはCHAPを使用します。</block>
@@ -3611,7 +3586,6 @@ QoS ポリシーグループはバックエンドまたはストレージプー�
   <block id="349d29de1123e1836103914780ffb39b" category="list-text">PVCで指定する必要がありますが、<block ref="e1e2a331ab1d8dccfea06fc8e04e2f5d" prefix=" " category="inline-code"></block>Tridentはインポート時にこのパラメータを使用しません。ストレージクラスは、ボリュームの作成時に、ストレージ特性に基づいて使用可能なプールから選択するために使用されます。ボリュームはすでに存在するため、インポート時にプールを選択する必要はありません。そのため、PVCで指定されたストレージクラスと一致しないバックエンドまたはプールにボリュームが存在してもインポートは失敗しません。</block>
   <block id="f610f3c991a9fe41a30dec78ba76caa8" category="paragraph">Tridentは、ドライバと<block ref="844e84da8e822b4a33c4d8188da97937" prefix=" " category="inline-code"></block>ドライバを使用したボリュームインポートをサポートしてい<block ref="8321592ce24c8a122ecf26a63cfca407" prefix=" " category="inline-code"></block>ます</block>
   <block id="2bde530216fea43a4e556d3bba5dce11" category="paragraph">引数を使用した場合<block ref="e2b9359adf7cdd62fc784b5090c3c452" prefix=" " category="inline-code"></block>、Tridentはボリュームの名前を変更しません。</block>
-  <block id="df1e93e323319db2375e3d3dad7fb9cc" category="paragraph">Tridentは、NetApp Elementソフトウェアとドライバを使用したNetApp HCIボリュームインポートをサポートしています<block ref="c0d2a793e71b152662b3e8cd2da00620" prefix=" " category="inline-code"></block>。</block>
   <block id="49fdf43d32dad9fda984acfedf0be04f" category="admonition">Element ドライバではボリューム名の重複がサポートされます。ただし、ボリューム名が重複している場合、Tridentはエラーを返します。回避策としてボリュームをクローニングし、一意のボリューム名を指定して、クローンボリュームをインポートします。</block>
   <block id="781d7167559669ccd02b24925b4be62e" category="paragraph">Tridentはドライバを使用したボリュームインポートをサポートしてい<block ref="bc5779a2d33eeb1304bae57f15920cfc" prefix=" " category="inline-code"></block>ます。</block>
   <block id="91df12d96329d2a5cdfb509205e68b38" category="summary">Tridentには、ボリュームを管理するためのいくつかの機能があります。Tridentがボリュームに対して提供する機能について説明します。</block>
@@ -5303,8 +5277,6 @@ QoS ポリシーグループはバックエンドまたはストレージプー�
   <block id="4da4a3e0f754ec29e43c060199963cbd" category="paragraph">自動フェイルオーバーをトリガーするために、Node Healthcheck Operator を代替のノード障害検出ツールに置き換えることができます。自動フェイルオーバー メカニズムとの互換性を確保するには、カスタム ソリューションで次のことを行う必要があります。</block>
   <block id="dfd05c1b56a969544918a179001e3381" category="list-text">ノード障害が検出されると、障害が発生したノードの名前を TNR CR 名として使用して TNR を作成します。</block>
   <block id="2a2b37d518733686801a2530d54597d7" category="list-text">ノードが回復し、TNR が成功状態になったら、TNR を削除します。</block>
-  <block id="ebe6c186578862cd09512244b97d92f1" category="paragraph">バックエンドを作成する際には、一般的に一連のパラメータを指定できます。管理者が同じストレージ認証情報と異なるパラメータセットを持つ別のバックエンドを作成することは不可能でした。仮想プールの導入により、この問題は軽減されました。仮想プールは、バックエンドとKubernetesストレージクラスの間に導入されたレベル抽象化であり、管理者は、バックエンドに依存しない方法で、Kubernetesストレージクラスを介してセレクタとして参照できるラベルとともにパラメータを定義できます。仮想プールは、 Tridentを使用してサポートされているすべてのNetAppバックエンドに対して定義できます。そのリストには、 SolidFire/ NetApp HCI、 ONTAP、 Azure NetApp Filesが含まれます。</block>
-  <block id="916c0de3d4d309bb695b95548fba94ec" category="paragraph">Trident は、 NFS、iSCSI、および FC PV のサイズ変更をサポートしています。これにより、ユーザーは Kubernetes レイヤーを通じてボリュームのサイズを直接変更できるようになります。ボリューム拡張は、 ONTAP、 SolidFire/ NetApp HCIバックエンドを含むすべての主要なNetAppストレージ プラットフォームで可能です。後で拡張できるように設定するには<block ref="6add71a247c8f4513060920be14857bc" prefix=" " category="inline-code"></block>に<block ref="b326b5062b2f0e69046810717534cb09" prefix=" " category="inline-code"></block>ボリュームに関連付けられた StorageClass 内。永続ボリュームのサイズを変更する必要がある場合は、<block ref="02b011e6fe36e26e5f7365ba08bf5a48" prefix=" " category="inline-code"></block>永続ボリューム要求の注釈を必要なボリューム サイズに設定します。Trident は、ストレージ クラスター上のボリュームのサイズ変更を自動的に処理します。</block>
   <block id="6ac4542ab47e2e8ff87eefc61f881211" category="paragraph">ボリューム インポートでは、既存のストレージ ボリュームを Kubernetes 環境にインポートできます。これは現在、<block ref="8321592ce24c8a122ecf26a63cfca407" prefix=" " category="inline-code"></block> 、<block ref="844e84da8e822b4a33c4d8188da97937" prefix=" " category="inline-code"></block> 、<block ref="c0d2a793e71b152662b3e8cd2da00620" prefix=" " category="inline-code"></block> 、 そして<block ref="bc5779a2d33eeb1304bae57f15920cfc" prefix=" " category="inline-code"></block>ドライバー。この機能は、既存のアプリケーションを Kubernetes に移植する場合や、災害復旧シナリオ時に役立ちます。</block>
   <block id="e438c57be651461f13b67b73c01fa461" category="paragraph">もし<block ref="bc5779a2d33eeb1304bae57f15920cfc" prefix=" " category="inline-code"></block>ドライバーを使用する場合は、コマンド<block ref="37e8b35fb48ead6318ca6f2f83110554" prefix=" " category="inline-code"></block>Tridentで管理できるようにボリュームを Kubernetes にインポートします。これにより、一意のボリューム参照が保証されます。</block>
   <block id="58c44ecb694dca809648c9bc2455e6ea" category="paragraph">NetApp Tridentは、<block ref="8321592ce24c8a122ecf26a63cfca407" prefix=" " category="inline-code"></block> 、<block ref="73a3350a1b91aeb6e2836fdf5975672c" prefix=" " category="inline-code"></block> 、 そして<block ref="c0d2a793e71b152662b3e8cd2da00620" prefix=" " category="inline-code"></block>ストレージ ドライバー。使用する際は<block ref="844e84da8e822b4a33c4d8188da97937" prefix=" " category="inline-code"></block>または<block ref="caafdf62a2c609bfa5316118231a1007" prefix=" " category="inline-code"></block>ドライバーの場合、クローン作成はサポートされません。既存のボリュームから新しいボリュームを作成すると、新しいスナップショットが作成されます。</block>
@@ -5313,7 +5285,6 @@ QoS ポリシーグループはバックエンドまたはストレージプー�
   <block id="555bb4c92fdc6d6880a646909888bc5b" category="paragraph">ontap-nas、ontap-nas-economy、ontap-nas-flexgroup、ontap-san、solidfire-san、azure-netapp-files、ontap-san-economy</block>
   <block id="e48ddaf893ab9a71f2cb65cb8aaa2cf7" category="cell">ontap-nas、ontapさん、solidfireさん</block>
   <block id="d2583dd4ccd2bddbfb497981b5f2f808" category="cell">ontap-nas、ontap-nas-economy、ontap-nas-flexgroup、ontap-san、ontap-san-economy、solidfire-san、azure-netapp-files</block>
-  <block id="2da75969ae2c50dfcc7a3458269b1f39" category="paragraph">ストレージ プールは、各バックエンドでプロビジョニングに使用できる個別の場所を表します。ONTAPの場合、これらは SVM のアグリゲートに対応します。NetApp HCI/ SolidFireの場合、これらは管理者が指定した QoS バンドに対応します。各ストレージ プールには、パフォーマンス特性とデータ保護特性を定義する一連の個別のストレージ属性があります。</block>
   <block id="bf2cad21c17e517de15898a65bd88f1e" category="list-text">ONTAP -SAN (iSCSI および FC) に加えて、 ONTAP-NAS NFS およびONTAP -SAN-Economy ドライバー用の v1beta1 ボリューム グループ スナップショット Kubernetes API による CSI ボリューム グループ スナップショットのサポートが追加されました。見る<block ref="b136941d5c2c98d5e9ff86fd07e97048" category="inline-link-macro-rx"></block>。</block>
   <block id="56f5bb963efe48d3888916499768c7d6" category="list-text">FCP ボリュームのノード操作のスケーラビリティを向上させるために、 Tridentノードの同時実行性が強化されました。</block>
   <block id="06b45a58a51e7373d67a23e9559f7c66" category="list-text">ONTAP NAS ドライバーにONTAP AFX サポートが追加されました。見る<block ref="3da83682cd332597e99e50fecca154d7" category="inline-link-macro-rx"></block>。</block>
@@ -6370,7 +6341,6 @@ QoS ポリシーグループはバックエンドまたはストレージプー�
   <block id="395717e339150790e9789265ce54670c" category="image-alt">Tridentアドオン設定</block>
   <block id="7d46dc6377e8ce5df89a34c4ad4e2991" category="image-alt">Tridentアドオンのアクティブステータス</block>
   <block id="2c0204a63fd46aab7636df3eb5f83972" category="paragraph"><block ref="c67fd1b99934afa248dfeb285a9a4191" prefix=" " category="inline-code"></block>ユーティリティを使用して、<block ref="b5eda0a74558a342cf659187f06f746f" prefix=" " category="inline-code"></block>コマンドを実行すると、従属ボリュームを取得できます。詳細については、link：../trident-reference/trident-cl.html<block ref="c67fd1b99934afa248dfeb285a9a4191" prefix="[" category="inline-code"></block>コマンドとオプション]を参照してください。</block>
-  <block id="955581130750cc1758fa61171c2e0575" category="paragraph">NetApp Tridentは、パブリッククラウドまたはオンプレミスにおける、すべての主要なNetAppストレージプラットフォーム全体でのストレージリソースの消費と管理を可能にします。これには、オンプレミスONTAPクラスタ（AFF、FAS、ASA）、ONTAP Select、Cloud Volumes ONTAP、Elementソフトウェア（NetApp HCI、SolidFire）、Azure NetApp Files、Amazon FSx for NetApp ONTAP、Google Cloud NetApp Volumesが含まれます。</block>
   <block id="e462982ca8759f37262a2a6a8451e97c" category="paragraph">自動ボリューム拡張により、Tridentによってプロビジョニングされた永続ボリュームは、使用容量が定義されたしきい値に達すると自動的に拡張されます。この機能により、運用上のオーバーヘッドが削減され、容量不足によるアプリケーションの中断を防ぐことができます。ボリュームの自動拡張は、自動拡張ポリシーを使用して実装されます。自動拡張ポリシーは以下を定義します：</block>
   <block id="be5604670da5d8891500d723278316d1" category="list-text">不揮発性メモリエクスプレス（NVMe）</block>
   <block id="69ce754add983294c9646b227af63485" category="list-text">Fiber Channel Protocol（FCP）</block>
@@ -7813,15 +7783,7 @@ QoS ポリシーグループはバックエンドまたはストレージプー�
   <block id="020f68833f52df885c4b8f45e331b7e9" category="paragraph">SANバックエンドの<block ref="b979c2934ac0b4ba3f08dabfdd1b2299" prefix=" " category="inline-code"></block>に次のスタンザを追加します：</block>
   <block id="7a8d86b05cd11c18d46f113120caada7" category="paragraph">OpenShift Dedicatedでは、OIDCプロバイダーを他のOpenShiftコンポーネントと共有できます。プロバイダーの<block ref="ac5841a183f1202f55a9c996944ac451" prefix=" " category="inline-code"></block>リストが空の場合、Googleは<block ref="f8eae6750519389e078e1eb1bcb3d708" prefix=" " category="inline-code"></block>プレフィックスの有無にかかわらずプロバイダーの正規リソース名を受け入れるため、Tridentオーディエンスのためにプロバイダーを変更する必要はありません。Trident専用の明示的なオーディエンスリストを設定しないでください。プロバイダーにすでに明示的なオーディエンスがある場合は、既存のすべての値を保持したままTridentオーディエンスを追加します。リストを置き換えると、他のOpenShiftコンポーネントがトークンを交換できなくなる可能性があります。</block>
   <block id="452e40c3400d9ec421b485f7d5c57ce7" category="paragraph"><block ref="cffe5abd93fbfd34748215c4c155e72e" prefix=" " category="inline-code"></block>操作が失敗した場合、Tridentは意図的にリースを保持し、同じノードのみが再試行できるようにします。理由が<block ref="c9593e2a5dbae3a7ceaca95774bed40b" prefix=" " category="inline-code"></block>の警告イベントに失敗が記録されます。リースは自動的に期限切れにはなりません。管理者は、その保持ノードで<block ref="cffe5abd93fbfd34748215c4c155e72e" prefix=" " category="inline-code"></block>操作が実行されていないことを確認したあとにのみ、リースを削除する必要があります。復旧手順については、<block ref="3038921aa08c0ca47715c53126c137bd" category="inline-link-macro-rx"></block>を参照してください。</block>
-  <block id="8386f0096f74b748da0da9d6302a5661" category="section-title">Trident 26.10.1 に必要なコンテナイメージ</block>
-  <block id="aea80094b260214c9381d8718729f6ba" category="list-text">docker.io/netapp/trident:26.10.1</block>
-  <block id="4aba6ec76270b89522da8d80e83cd3c3" category="list-text">docker.io/netapp/trident-operator:26.10.1（オプション）</block>
-  <block id="08c127dadabc90ecafa19738db9c9952" category="cell"><block ref="cb97a0befade4b0b6401641936f03e89" prefix="" category="inline-code"></block></block>
-  <block id="bc1f8ef25779d594442cec413912692b" category="paragraph"><block ref="02f3115b006f7541a477d52ea8c0f861" prefix=" " category="inline-code"></block>で、<block ref="66f1ae835f8af6d08da4b2603ccb40a6" prefix=" " category="inline-code"></block>を更新して、イメージレジストリの場所を反映します。<block ref="57de9a35aeedde82408b1e047030d221" category="inline-link-macro-rx"></block>は1つのレジストリまたは異なるレジストリに配置できますが、すべてのCSIイメージは同じレジストリに配置する必要があります。次に例を示します。</block>
-  <block id="1b407f9a45a08daed18c4595b96e9bfe" category="list-text"><block ref="8e59caa61c28cc6d64e20bbf0ba3c580" prefix="" category="inline-code"></block>すべてのイメージが 1 つのレジストリにある場合。</block>
-  <block id="a1c6dc1b99894f8e50af62eda69a6a13" category="list-text"><block ref="4f5b117f1fd0c9c5e2675c972e134683" prefix="" category="inline-code"></block> Trident イメージが CSI イメージとは異なるレジストリにある場合。</block>
   <block id="d466686413d443b1784957e83d340b41" category="admonition">インストーラが正常に完了しない場合、または<block ref="ce3abad3e11d6a43c5178e20a0c7d64b" prefix=" " category="inline-code"></block>のステータスが*Running*でない場合、プラットフォームはインストールされていません。<block ref="9b017020b9d48d433ec90c548e6b5c70" prefix=" " category="inline-code"></block>を使用して<block ref="0c26927b9a8e07f011a7bc7653213d74" category="inline-link-macro-rx"></block>し、問題のトラブルシューティングを行います。</block>
-  <block id="32e050df1ec85a2f1e5df0a5f58268ec" category="list-text"><block ref="cd01e1bae83933b9c59c914bc71332ac" prefix=" " category="inline-code"></block>コマンドを使用します。<block ref="a4b3c2e901b9e596a96af375fe1d5a7c" prefix=" " category="inline-code"></block>にはアップグレード先のバージョンを指定します。</block>
   <block id="65eb82fddd05e92e211e0d77aeb0e4e1" category="section-title">26.10.1の新機能</block>
   <block id="24ab713b78d3325367406612bac11467" category="list-text">Trident 25.10以前からのアップグレード後の起動時に、Tridentノードポッドが使用中のボリュームを強制的に接続解除し、ポッドが<block ref="8307b5796c66c457d6a138b37abe40c5" prefix=" " category="inline-code"></block>で失敗する問題を修正しました。</block>
   <block id="90e0d67f77c8a5ec012e93f3be5c8331" category="list-text">少なくとも1つの<block ref="c5f14b2142014dc234282a513132bad4" category="inline-link-rx"></block>を含むAzure<block ref="d5189de027922f81005951e6efe0efd5" prefix=" " category="inline-code"></block>。<block ref="d5189de027922f81005951e6efe0efd5" prefix=" " category="inline-code"></block>パラメーターは、バックエンド設定ファイルのトップレベルで必要です。仮想プールで指定されたロケーション値は無視されます。</block>
@@ -7945,4 +7907,36 @@ QoS ポリシーグループはバックエンドまたはストレージプー�
   <block id="d0ac9b93d6abf70c9d08992a81176f8a" category="list-text">有効化後、<block ref="8e2b0b24a8b447cbe2bd763f0c39872b" prefix=" " category="inline-code"></block>を使用してコントローラのログを確認します。</block>
   <block id="2dc11fec2fedacf3c4fc55861afb6a28" category="list-text">有効化後、バックエンドとKubernetes APIサーバーのパフォーマンスを監視します。</block>
   <block id="52a1e17b2cf234e9d16ad9ae6b10c8ee" category="cell">iSCSIの場合は<block ref="39eea648dab96b0ee6022dabb38bc420" prefix=" " category="inline-code"></block>、NVMe/TCPの場合は<block ref="eac89e2640666fd1076a776e4b748fae" prefix=" " category="inline-code"></block>、Fibre Channel（FC）経由のSCSIの場合は<block ref="0f64d0456878c73cbec1ccea842a6f14" prefix=" " category="inline-code"></block>を選択するために使用します。注：<block ref="3016c12c1db45f14c80c9c1731b9c26a" prefix=" " category="inline-code"></block>ドライバはiSCSIのみをサポートします<block ref="39eea648dab96b0ee6022dabb38bc420" prefix="(" category="inline-code"></block>）。</block>
+  <block id="70811239de09d52127e165a298e2e757" category="paragraph">Tridentは次に、ストレージクラスとストレージプール間の関連付けを使用して、ボリュームをどこにプロビジョニングするかを決定します。ボリュームを作成すると、Tridentはまず、そのボリュームのストレージクラスのストレージプールセットを取得し、ボリュームのプロトコルを指定した場合は、要求されたプロトコルを提供できないストレージプールを削除します（たとえば、SolidFireバックエンドはファイルベースのボリュームを提供できず、ONTAP NASバックエンドはブロックベースのボリュームを提供できません）。Tridentは、結果として得られるこのセットの順序をランダム化してボリュームの均等な分散を促進し、その後、それを反復処理して、各ストレージプールに順番にボリュームをプロビジョニングしようとします。いずれか1つで成功した場合は正常に終了し、処理中に発生したエラーはすべてログに記録されます。Tridentは、要求されたストレージクラスとプロトコルで使用可能なすべてのストレージプールへのプロビジョニングに失敗した場合にのみ、失敗を返します。</block>
+  <block id="687a1529708474ea7d3a5866eb50be35" category="list-text"><block ref="c0d2a793e71b152662b3e8cd2da00620" prefix=" " category="inline-code"></block>ドライバの場合、各PVはElementソフトウェアクラスタ上に作成されたLUNにマッピングされます。VolumeSnapshotsは、基盤となるLUNのElementスナップショットとして表されます。これらのスナップショットはポイントインタイムコピーであり、システムリソースとスペースをわずかしか消費しません。</block>
+  <block id="a6b61453641aa5dbb0b0b5ab1d249110" category="paragraph">グローバル設定値に加えて、Elementソフトウェアを使用する場合（SolidFire）、これらのオプションが利用可能です。</block>
+  <block id="9ff5cf73f2d65586af06fd3c7407a3c4" category="paragraph">NetApp Tridentは、パブリッククラウドまたはオンプレミスにあるすべての一般的なNetAppストレージプラットフォーム全体でストレージリソースの消費と管理を可能にします。これには、オンプレミスのONTAPクラスタ（AFF、FAS、ASA）、ONTAP Select、Cloud Volumes ONTAP、Elementソフトウェア（SolidFire）、Azure NetApp Files、Amazon FSx for NetApp ONTAP、Google Cloud NetApp Volumesが含まれます。</block>
+  <block id="31086afaff342bdc0e05da100d650009" category="list-text">SolidFireを含むElementソフトウェア11以降（2028年10月までサポート）</block>
+  <block id="0e743a29adb55976b8182f696dd5aafd" category="section-title">Trident 26.10.2 に必要なコンテナイメージ</block>
+  <block id="e6783c89cc3047e6046eebb9b1b179f9" category="list-text">docker.io/netapp/trident:26.10.2</block>
+  <block id="d1ae1eeb21a0e70f6584df779fe53d7e" category="list-text">docker.io/netapp/trident-operator:26.10.2（オプション）</block>
+  <block id="980899104386da8629f9f3afb1062d7d" category="cell"><block ref="1d5535d2f8f26de08292adb7420fbe6f" prefix="" category="inline-code"></block></block>
+  <block id="b0e60ecc813b8f0b9cd09cf4869e98b7" category="paragraph"><block ref="02f3115b006f7541a477d52ea8c0f861" prefix=" " category="inline-code"></block>で、<block ref="216ac1544c9dfa9536b98f378976c801" prefix=" " category="inline-code"></block>を更新して、イメージレジストリの場所を反映します。<block ref="57de9a35aeedde82408b1e047030d221" category="inline-link-macro-rx"></block>は1つのレジストリまたは異なるレジストリに配置できますが、すべてのCSIイメージは同じレジストリに配置する必要があります。次に例を示します。</block>
+  <block id="2c51e34a8d358d6a42aec5bf212db30a" category="list-text"><block ref="8314b314e14595e8cc77048fc509789b" prefix="" category="inline-code"></block>すべてのイメージが 1 つのレジストリにある場合。</block>
+  <block id="0e9de1e714477310524024474ba72890" category="list-text"><block ref="4770d06656a4ebaf8fa5313290002b00" prefix="" category="inline-code"></block> Trident イメージが CSI イメージとは異なるレジストリにある場合。</block>
+  <block id="dde4bca637e5dabd12144faee8f74dc3" category="list-text"><block ref="cd01e1bae83933b9c59c914bc71332ac" prefix=" " category="inline-code"></block>コマンドを使用します。<block ref="5b189138085352889687069aba3b9440" prefix=" " category="inline-code"></block>にはアップグレード先のバージョンを指定します。</block>
+  <block id="5894b684573b82d6c7c7d5825f2350f2" category="section-title">Elementソフトウェアバックエンドドライバ</block>
+  <block id="ab46d336ef8792dd4570e64c1ba13846" category="paragraph"><block ref="c0d2a793e71b152662b3e8cd2da00620" prefix=" " category="inline-code"></block>ドライバーは、QoS制限に基づいてTridentのElementバックエンドを設定する際に管理者を支援します。Tridentによってプロビジョニングされたボリュームに特定のQoS制限を設定するようにバックエンドを設計する場合は、バックエンドファイルの<block ref="599dcce2998a6b40b1e38e8c6006cb0a" prefix=" " category="inline-code"></block>パラメーターを使用してください。また、管理者は<block ref="e083f2ed1275af0ce4336a068ebee72a" prefix=" " category="inline-code"></block>パラメーターを使用して、ストレージ上に作成できるボリュームサイズを制限することもできます。現在、ボリュームのサイズ変更やボリュームのレプリケーションなどのElementストレージ機能は、<block ref="c0d2a793e71b152662b3e8cd2da00620" prefix=" " category="inline-code"></block>ドライバーではサポートされていません。これらの操作は、Element Software Web UIを使用して手動で実行する必要があります。</block>
+  <block id="4da5867cee3391699f45d21e739fcfba" category="paragraph">バックエンドを作成する際には、通常、一連のパラメータを指定できます。管理者が、同じストレージ認証情報で異なるパラメータセットを持つ別のバックエンドを作成することは不可能でした。仮想プールの導入により、この問題は緩和されました。仮想プールは、バックエンドとKubernetes Storage Classの間に導入された抽象化レベルであり、管理者がパラメータとラベルを定義し、バックエンドに依存しない方法でKubernetes Storage Classを通じてセレクタとして参照できるようにします。TridentでサポートされているすべてのNetAppバックエンドに対して、仮想プールを定義できます。このリストには、SolidFire、ONTAP、およびAzure NetApp Filesが含まれます。</block>
+  <block id="a8a1a6a9925675e51ed7911c1fae912f" category="paragraph">Trident は、NFS、iSCSI、および FC PV のサイズ変更をサポートしています。これにより、ユーザーは Kubernetes レイヤーを通じて直接ボリュームのサイズを変更できます。ボリュームの拡張は、ONTAP や SolidFire バックエンドを含む、すべての主要な NetApp ストレージプラットフォームで利用可能です。後で拡張できるようにするには、ボリュームに関連付けられた StorageClass で<block ref="6add71a247c8f4513060920be14857bc" prefix=" " category="inline-code"></block>を<block ref="b326b5062b2f0e69046810717534cb09" prefix=" " category="inline-code"></block>に設定してください。Persistent Volume のサイズ変更が必要な場合は、Persistent Volume Claim の<block ref="02b011e6fe36e26e5f7365ba08bf5a48" prefix=" " category="inline-code"></block>アノテーションを必要なボリュームサイズに編集してください。Trident は、ストレージクラスター上のボリュームのサイズ変更を自動的に処理します。</block>
+  <block id="2aa9dcdbe39d3caaaaa44b5d6fdbbfb4" category="paragraph">ONTAPおよび<block ref="c0d2a793e71b152662b3e8cd2da00620" prefix=" " category="inline-code"></block>ドライバを使用する場合は、<block ref="5b139f5309999fcf6a4bbc8389cbc865" prefix=" " category="inline-code"></block>コマンドを使用して既存のボリュームをKubernetesにインポートし、Tridentで管理します。ボリュームインポートコマンドで使用されるPVC YAMLまたはJSONファイルは、Tridentをプロビジョナーとして識別するストレージクラスを指します。SolidFireバックエンドを使用する場合は、ボリューム名が一意であることを確認してください。ボリューム名が重複している場合は、ボリュームインポート機能が区別できるように、一意の名前でボリュームをクローンしてください。</block>
+  <block id="c2204904f08a04b859538645cea5ecf2" category="section-title">Elementソフトウェア（SolidFire）バックエンドでCHAP認証を使用する</block>
+  <block id="732539aba4150e16fc78ef4e507767fe" category="paragraph">NetAppは、ホストとElementソフトウェアバックエンド間の認証を確実にするために、双方向CHAPを導入することを推奨します。Tridentは、テナントごとに2つのCHAPパスワードを含むシークレットオブジェクトを使用します。Tridentがインストールされると、CHAPシークレットを管理し、それぞれのPVの<block ref="3ddc70b4b408f6dd5bbd5fe7d6008993" prefix=" " category="inline-code"></block> CRオブジェクトに保存します。PVを作成すると、TridentはCHAPシークレットを使用してiSCSIセッションを開始し、CHAP経由でElementシステムと通信します。</block>
+  <block id="64735ea7840f8e3e9b9d2db7ea6616c1" category="paragraph">ストレージプールは、各バックエンドでプロビジョニング可能な個別の場所を表します。ONTAPの場合、これらはSVMのアグリゲートに対応します。SolidFireの場合、これらは管理者が指定したQoSバンドに対応します。各ストレージプールには、パフォーマンス特性とデータ保護特性を定義する一連の固有のストレージ属性があります。</block>
+  <block id="8cbdb06534edb29586faf0cec8dc5371" category="section-title">26.10.2の新機能</block>
+  <block id="255f1195b8e793231deb449be500caae" category="list-text">同時<block ref="69be20c1f0963f05d99983274e9232ea" prefix=" " category="inline-code"></block>呼び出しによって発生したクラッシュを修正しました。</block>
+  <block id="e5e463df138d920b6f063e8868bdb9c5" category="list-text">バックエンドの初期化時に、検出可能なSVMデータLIFの一部しか検出されず、その後のiSCSIボリュームの接続に影響が出ていた問題を修正しました。</block>
+  <block id="61a535dd930f5876df8e767869f99757" category="inline-link-macro">#1162</block>
+  <block id="d4e9eac5745053b10824312c662a4312" category="list-text">ボリュームクローンのメタデータを修正し、同じバックエンド上で StorageClasses をまたいでクローンする際（同時実行が有効な場合を含む）に、TridentVolume が要求された StorageClass と AccessMode を記録するようにしました （問題 <block ref="93c8d35deec9f7e2bcc138304813a668" category="inline-link-macro-rx"></block>）。</block>
+  <block id="3cfd290946c88890176934b755707efd" category="cell">Element（SolidFire）</block>
+  <block id="8eb9aef7ab30e0a004b542ebb6e6a39a" category="inline-link-macro">Elementソフトウェアバックエンドの設定</block>
+  <block id="b5fb535495e017b203bbcd44f53e3d0b" category="list-text"><block ref="b5fb535495e017b203bbcd44f53e3d0b" category="inline-link-macro-rx"></block></block>
+  <block id="b4e637a382f78a232085108a708c0b24" category="paragraph">Tridentのインストール環境で、サポートされているSolidFireクラスタを含むElementソフトウェアバックエンドを作成および使用する方法について説明します。</block>
+  <block id="f23c6ad72073b1fbdb81369efd48d5c8" category="list-text">ボリュームを管理できるSolidFireクラスタ管理者またはテナントユーザーの認証情報。</block>
+  <block id="818e47f750a8aace5687ac60e608e5d4" category="paragraph">Tridentは、<block ref="c0d2a793e71b152662b3e8cd2da00620" prefix=" " category="inline-code"></block>ドライバを使用したElementソフトウェアボリュームのインポートをサポートしています。</block>
 </blocks>

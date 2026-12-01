@@ -32,7 +32,7 @@ entries:
       url: "/trident-use/gcnv-auto-tiering.html"
     - title: ONTAPモードのストレージプールを構成する
       url: "/trident-use/gcnv-ontap-mode.html"
-  - title: NetApp HCI またはSolidFire
+  - title: Element ソフトウェア
     url: "/trident-use/element.html"
   - title: ONTAP SAN ドライバ
     entries:

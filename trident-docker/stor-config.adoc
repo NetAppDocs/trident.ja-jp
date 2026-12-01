@@ -515,7 +515,7 @@ ONTAPシステムマネージャで、次の手順を実行します。
 [[element-software-configuration]]
 == Element ソフトウェアの設定
 
-Element ソフトウェア（ NetApp HCI / SolidFire ）を使用する場合は、グローバルな設定値のほかに、以下のオプションも使用できます。
+グローバル設定値に加えて、Elementソフトウェアを使用する場合（SolidFire）、これらのオプションが利用可能です。
 
 [cols="3*"]
 |===

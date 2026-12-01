@@ -326,12 +326,6 @@ CHAP 認証（イニシエータが対象のボリュームユーザであるこ
 * https://www.netapp.com/pdf.html?item=/media/10507-tr4639.pdf["SolidFire for Linux を設定しています"^]
 
 
-* NetApp HCI *
-
-* https://docs.netapp.com/us-en/hci/docs/hci_prereqs_overview.html["NetApp HCI 導入の前提条件"^]
-* https://docs.netapp.com/us-en/hci/docs/concept_nde_access_overview.html["NetApp Deployment Engine にアクセスします"^]
-
-
 * アプリケーションのベストプラクティス情報 *
 
 * https://docs.netapp.com/us-en/ontap-apps-dbs/mysql/mysql-overview.html["ONTAP での MySQL に関するベストプラクティスです"^]

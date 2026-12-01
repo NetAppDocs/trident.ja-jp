@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: trident-reco/integrate-trident.html 
-keywords: kubernetes, clusters, nodes, components, master, compute, fsx, flexgroup, flexvolume, solidfire, hci, virtual pool 
+keywords: kubernetes, clusters, nodes, components, master, compute, fsx, flexgroup, flexvolume, solidfire, virtual pool 
 summary: Kubernetes クラスタは通常、 2 種類のノードで構成され、機能のさまざまな側面を担当します。 
 ---
 = TridentをKubernetesと統合する
@@ -94,10 +94,10 @@ Amazon FSx for NetApp ONTAPを使用すると、AWSにデータを格納する�
 
 
 
-[[netapp-hcisolidfire-backend-drivers]]
-=== NetApp HCI / SolidFireバックエンドドライバ
+[[element-software-backend-drivers]]
+=== Elementソフトウェアバックエンドドライバ
 
-NetApp HCI / SolidFire プラットフォームで使用される「 olidfire -SAN」 ドライバは、管理者が QoS 制限に基づいて Trident の Element バックエンドを構成するのに役立ちます。Trident によってプロビジョニングされるボリュームに特定の QoS 制限を設定するためにバックエンドを設計する場合は、バックエンドファイルの「 type 」パラメータを使用します。管理者は 'limitVolumeSize' パラメータを使用して ' ストレージ上に作成できるボリューム・サイズを制限することもできます現在、ボリュームのサイズ変更やボリュームのレプリケーションなどの Element ストレージ機能は、 'olidfire-san' ドライバではサポートされていません。これらの処理は、 Element ソフトウェアの Web UI から手動で実行する必要があります。
+ `solidfire-san`ドライバーは、QoS制限に基づいてTridentのElementバックエンドを設定する際に管理者を支援します。Tridentによってプロビジョニングされたボリュームに特定のQoS制限を設定するようにバックエンドを設計する場合は、バックエンドファイルの `type`パラメーターを使用してください。また、管理者は `limitVolumeSize`パラメーターを使用して、ストレージ上に作成できるボリュームサイズを制限することもできます。現在、ボリュームのサイズ変更やボリュームのレプリケーションなどのElementストレージ機能は、 `solidfire-san`ドライバーではサポートされていません。これらの操作は、Element Software Web UIを使用して手動で実行する必要があります。
 
 [cols="20,10,10,10,10,10,10,10"]
 |===
@@ -183,7 +183,7 @@ excludeStoragePools' パラメータを使用して ' 属性に一致するプ�
 [[virtual-pool-design]]
 == 仮想プールの設計
 
-バックエンドを作成する際には、一般的に一連のパラメータを指定できます。管理者が同じストレージ認証情報と異なるパラメータセットを持つ別のバックエンドを作成することは不可能でした。仮想プールの導入により、この問題は軽減されました。仮想プールは、バックエンドとKubernetesストレージクラスの間に導入されたレベル抽象化であり、管理者は、バックエンドに依存しない方法で、Kubernetesストレージクラスを介してセレクタとして参照できるラベルとともにパラメータを定義できます。仮想プールは、 Tridentを使用してサポートされているすべてのNetAppバックエンドに対して定義できます。そのリストには、 SolidFire/ NetApp HCI、 ONTAP、 Azure NetApp Filesが含まれます。
+バックエンドを作成する際には、通常、一連のパラメータを指定できます。管理者が、同じストレージ認証情報で異なるパラメータセットを持つ別のバックエンドを作成することは不可能でした。仮想プールの導入により、この問題は緩和されました。仮想プールは、バックエンドとKubernetes Storage Classの間に導入された抽象化レベルであり、管理者がパラメータとラベルを定義し、バックエンドに依存しない方法でKubernetes Storage Classを通じてセレクタとして参照できるようにします。TridentでサポートされているすべてのNetAppバックエンドに対して、仮想プールを定義できます。このリストには、SolidFire、ONTAP、およびAzure NetApp Filesが含まれます。
 
 
 NOTE: 仮想プールを定義する場合は、バックエンド定義で既存の仮想プールの順序を変更しないことをお勧めします。また、既存の仮想プールの属性を編集または変更したり、新しい仮想プールを定義したりしないことを推奨します。
@@ -277,7 +277,7 @@ Trident では、ボリューム Snapshot から PersistentVolumes を作成す�
 [[expand-volumes]]
 === ボリュームを展開します
 
-Trident は、 NFS、iSCSI、および FC PV のサイズ変更をサポートしています。これにより、ユーザーは Kubernetes レイヤーを通じてボリュームのサイズを直接変更できるようになります。ボリューム拡張は、 ONTAP、 SolidFire/ NetApp HCIバックエンドを含むすべての主要なNetAppストレージ プラットフォームで可能です。後で拡張できるように設定するには `allowVolumeExpansion`に `true`ボリュームに関連付けられた StorageClass 内。永続ボリュームのサイズを変更する必要がある場合は、 `spec.resources.requests.storage`永続ボリューム要求の注釈を必要なボリューム サイズに設定します。Trident は、ストレージ クラスター上のボリュームのサイズ変更を自動的に処理します。
+Trident は、NFS、iSCSI、および FC PV のサイズ変更をサポートしています。これにより、ユーザーは Kubernetes レイヤーを通じて直接ボリュームのサイズを変更できます。ボリュームの拡張は、ONTAP や SolidFire バックエンドを含む、すべての主要な NetApp ストレージプラットフォームで利用可能です。後で拡張できるようにするには、ボリュームに関連付けられた StorageClass で `allowVolumeExpansion`を `true`に設定してください。Persistent Volume のサイズ変更が必要な場合は、Persistent Volume Claim の `spec.resources.requests.storage`アノテーションを必要なボリュームサイズに編集してください。Trident は、ストレージクラスター上のボリュームのサイズ変更を自動的に処理します。
 
 
 
@@ -286,7 +286,7 @@ Trident は、 NFS、iSCSI、および FC PV のサイズ変更をサポート�
 
 ボリューム インポートでは、既存のストレージ ボリュームを Kubernetes 環境にインポートできます。これは現在、 `ontap-nas` 、 `ontap-nas-flexgroup` 、 `solidfire-san` 、 そして `azure-netapp-files`ドライバー。この機能は、既存のアプリケーションを Kubernetes に移植する場合や、災害復旧シナリオ時に役立ちます。
 
-ONTAPドライバとドライバを使用する場合 `solidfire-san`は、コマンドを使用し `tridentctl import volume <backend-name> <volume-name> -f /path/pvc.yaml`て、Tridentで管理するKubernetesに既存のボリュームをインポートします。import volume コマンドで使用した PVC YAML または JSON ファイルは、 Trident をプロビジョニングツールとして識別するストレージクラスを指定します。NetApp HCI / SolidFire バックエンドを使用する場合は、ボリューム名が一意であることを確認してください。ボリューム名が重複している場合は、ボリュームインポート機能で区別できるように、ボリュームを一意の名前にクローニングします。
+ONTAPおよび `solidfire-san`ドライバを使用する場合は、 `tridentctl import volume <backend-name> <volume-name> -f /path/pvc.yaml`コマンドを使用して既存のボリュームをKubernetesにインポートし、Tridentで管理します。ボリュームインポートコマンドで使用されるPVC YAMLまたはJSONファイルは、Tridentをプロビジョナーとして識別するストレージクラスを指します。SolidFireバックエンドを使用する場合は、ボリューム名が一意であることを確認してください。ボリューム名が重複している場合は、ボリュームインポート機能が区別できるように、一意の名前でボリュームをクローンしてください。
 
 もし `azure-netapp-files`ドライバーを使用する場合は、コマンド `tridentctl import volume <backend-name> <volume path> -f /path/pvc.yaml`Tridentで管理できるようにボリュームを Kubernetes にインポートします。これにより、一意のボリューム参照が保証されます。
 

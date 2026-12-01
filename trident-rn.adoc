@@ -19,6 +19,31 @@ WARNING: インストーラ zip ファイルに含まれている Linux の trid
 
 
 
+[[whats-new-in-26-10-2]]
+== 26.10.2の新機能
+
+NetApp TridentおよびTrident Protectの新機能（機能強化、修正、廃止を含む）について説明します。
+
+
+
+[[trident]]
+=== Trident
+
+
+
+==== の修正
+
+* * Kubernetes *：
++
+** 同時 `NodePublish`呼び出しによって発生したクラッシュを修正しました。
+** バックエンドの初期化時に、検出可能なSVMデータLIFの一部しか検出されず、その後のiSCSIボリュームの接続に影響が出ていた問題を修正しました。
+** ボリュームクローンのメタデータを修正し、同じバックエンド上で StorageClasses をまたいでクローンする際（同時実行が有効な場合を含む）に、TridentVolume が要求された StorageClass と AccessMode を記録するようにしました （問題 link:https://github.com/NetApp/trident/issues/1162["#1162"]）。
+
+
+
+
+
+
 [[whats-new-in-26-10-1]]
 == 26.10.1の新機能
 

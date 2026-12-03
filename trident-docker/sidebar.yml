@@ -9,8 +9,9 @@ entries:
 - title: Trident をアップグレードまたはアンインストールする
   url: "/trident-docker/upgrade-uninstall-docker.html"
 - title: ボリュームを操作します
-  url: "/trident-docker/volumes-docker.html"
   entries:
+  - title: 概要
+    url: "/trident-docker/volumes-docker.html"
   - title: ドライバ固有のボリュームオプション
     url: "/trident-docker/volume-driver-options.html"
 - title: ログを収集します

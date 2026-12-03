@@ -67,6 +67,18 @@ NetApp TridentおよびTrident Protectの新機能（機能強化、修正、廃
 
 
 
+[[trident-protect]]
+=== Tridentプロテクト
+
+
+
+==== の修正
+
+* フェイルオーバー後にアプリケーション `resourceFilter`が除外したリソースを削除していた AppMirrorRelationship （AMR）クリーンアップの問題を修正しました。この問題は、AMR がフェイルオーバー後に `Established`に戻された際に発生していました。クリーンアップは現在、 `resourceFilter`に従って実行されます。
+
+
+
+
 [[whats-new-in-26-10]]
 == 26.10の新機能
 

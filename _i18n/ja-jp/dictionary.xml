@@ -7939,4 +7939,5 @@ QoS ポリシーグループはバックエンドまたはストレージプー�
   <block id="b4e637a382f78a232085108a708c0b24" category="paragraph">Tridentのインストール環境で、サポートされているSolidFireクラスタを含むElementソフトウェアバックエンドを作成および使用する方法について説明します。</block>
   <block id="f23c6ad72073b1fbdb81369efd48d5c8" category="list-text">ボリュームを管理できるSolidFireクラスタ管理者またはテナントユーザーの認証情報。</block>
   <block id="818e47f750a8aace5687ac60e608e5d4" category="paragraph">Tridentは、<block ref="c0d2a793e71b152662b3e8cd2da00620" prefix=" " category="inline-code"></block>ドライバを使用したElementソフトウェアボリュームのインポートをサポートしています。</block>
+  <block id="6560f460feb70e989858da1971306ab4" category="list-text">フェイルオーバー後にアプリケーション<block ref="a25777d0a6883efb33950a7cd7a8f9b9" prefix=" " category="inline-code"></block>が除外したリソースを削除していた AppMirrorRelationship （AMR）クリーンアップの問題を修正しました。この問題は、AMR がフェイルオーバー後に<block ref="072f9734fceb02f516b50d4174ac0f18" prefix=" " category="inline-code"></block>に戻された際に発生していました。クリーンアップは現在、<block ref="a25777d0a6883efb33950a7cd7a8f9b9" prefix=" " category="inline-code"></block>に従って実行されます。</block>
 </blocks>

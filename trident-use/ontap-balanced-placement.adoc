@@ -57,7 +57,7 @@ ONTAP バックエンドで ONTAP のバランスの取れた配置を有効に�
 | 統合ONTAP（AFF、FAS、ASA） | 「偽」 | バランス配置を有効にしない限り、Tridentはアグリゲートを選択します。 
 
 
-| NetApp AFX（ONTAP 9.19.1以降） | 「真」 | バランスの取れた配置が必要です。 `useBalancedPlacement`を `false`に設定すると、バックエンドの検証が失敗します。 
+| NetApp AFX（ONTAP 9.19.1以降） | 「真」 | バランスの取れた配置が必要です。 `useBalancedPlacement`を `"false"`に設定すると、バックエンドの検証が失敗します。 
 
 
 | NetApp AFX（ONTAP 9.19.1より前） | 「偽」 | バランスの取れた配置はできません。 
@@ -72,7 +72,7 @@ ONTAP バックエンドで ONTAP のバランスの取れた配置を有効に�
 | パラメータ | 説明 | デフォルト 
 
 
-| `useBalancedPlacement` | 新しいボリュームの集約選択を ONTAP に委任します。このオプションは、バックエンド構成のルート、または個々の仮想プールに設定してください。 | `false`; `true` ONTAP 9.19.1以降のAFX向け 
+| `useBalancedPlacement` | 新しいボリュームのアグリゲートの選択をONTAPに委譲します。バックエンド構成のルート、または個々の仮想プールで、このオプションを文字列 `"true"`に設定します。 | `"false"`; `"true"` ONTAP 9.19.1以降のAFX向け 
 |===
 
 
@@ -105,7 +105,7 @@ dataLIF: 10.0.0.2
 svm: trident_svm
 username: cluster-admin
 password: <password>
-useBalancedPlacement: true
+useBalancedPlacement: "true"
 ----
 次の例では、 `TridentBackendConfig`を使用してバランスの取れた配置を有効にします：
 
@@ -121,7 +121,7 @@ spec:
   backendName: nas-balanced-placement
   managementLIF: 10.0.0.1
   svm: trident_svm
-  useBalancedPlacement: true
+  useBalancedPlacement: "true"
   credentials:
     name: backend-tbc-ontap-nas-secret
 ----
@@ -140,7 +140,7 @@ password: <password>
 storage:
 - labels:
     performance: gold
-  useBalancedPlacement: true
+  useBalancedPlacement: "true"
 - labels:
     performance: bronze
 ----
@@ -156,14 +156,14 @@ storage:
 | 構成 | 結果 
 
 
-| `useBalancedPlacement: true` （ONTAP 9.19.1より前） | 検証に失敗しました。ONTAP 9.19.1以降にアップグレードしてください。 
+| `useBalancedPlacement: "true"` （ONTAP 9.19.1より前） | 検証に失敗しました。ONTAP 9.19.1以降にアップグレードしてください。 
 
 
-| `useBalancedPlacement: true`ZAPIを使用するバックエンド | 検証に失敗しました。RESTを使用するようにバックエンドを構成してください。 
+| `useBalancedPlacement: "true"`ZAPIを使用するバックエンド | 検証に失敗しました。RESTを使用するようにバックエンドを構成してください。 
 
 
-| `useBalancedPlacement: true`特定のアグリゲートと組み合わせる | 検証に失敗しました。集約構成を削除するか、バランス配置を無効にしてください。 
+| `useBalancedPlacement: "true"`特定のアグリゲートと組み合わせる | 検証に失敗しました。集約構成を削除するか、バランス配置を無効にしてください。 
 
 
-| `useBalancedPlacement: false` AFX と ONTAP 9.19.1 以降 | 検証に失敗しました。ONTAP 9.19.1以降のAFXには、バランスの取れた配置が必要です。 
+| `useBalancedPlacement: "false"` AFX と ONTAP 9.19.1 以降 | 検証に失敗しました。ONTAP 9.19.1以降のAFXには、バランスの取れた配置が必要です。 
 |===

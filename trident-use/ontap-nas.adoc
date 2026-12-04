@@ -61,11 +61,21 @@ RWO、ROX、RWX、RWOP
 ""、 `nfs`、 `smb`
 
 |===
+
+
+[[choosing-between-ontap-nas-and-ontap-nas-economy]]
+==  `ontap-nas`と `ontap-nas-economy`の選択
+
+ `ontap-nas`ドライバは、各PVCに専用のFlexVolボリュームを作成します。 `ontap-nas-economy`ドライバは、FlexVolボリュームの共有プール内のqtreeとして各PVCを作成します。 `qtreesPerFlexvol`バックエンドオプションは、Tridentが各FlexVolに配置するqtreeの最大数を制御します。デフォルトは200で、50から300の範囲で設定できます。
+
+複数のPVCが `ontap-nas-economy`を使用して各FlexVolを共有するため、このドライバは、PVCごとに1つのONTAPボリュームを作成する環境よりも多くのPVCをサポートできます。これが「サポートされるONTAPボリューム制限よりも高い永続ボリューム使用数」の意味するところです：要求されたPVCの数がFlexVolボリュームのONTAP制限を超えるということであり、ストレージ容量やONTAP制限自体が増加するわけではありません。エコノミープールは引き続きFlexVolボリュームとqtreeを使用し、それぞれのONTAP制限の対象となります。
+
+PVCの予想される数により、PVCごとに専用のFlexVolを割り当てることが現実的ではなく、かつNFSまたはSMBが要件を満たす場合は、 `ontap-nas-economy`を選択してください。各PVCに専用のFlexVolが必要な場合、またはFlexVolレベルの設定と操作をPVCごとに制御する必要がある場合は、 `ontap-nas`を使用してください。 `ontap-nas-economy`を使用すると、FlexVolレベルの設定と操作は、そのFlexVol内のqtreeで共有されます。economyドライバを選択する前に、link:../trident-reco/integrate-trident.html["TridentのKubernetesとの統合"]で機能の違いと制限事項を確認してください。
+
 [WARNING]
 ====
-* 使用 `ontap-san-economy` 永続的ボリュームの使用数が次の値よりも多いと予想される場合のみ link:https://docs.netapp.com/us-en/ontap/volumes/storage-limits-reference.html["サポートされるONTAPの制限"^]。
-* 使用 `ontap-nas-economy` 永続的ボリュームの使用数が次の値よりも多いと予想される場合のみ link:https://docs.netapp.com/us-en/ontap/volumes/storage-limits-reference.html["サポートされるONTAPの制限"^] および `ontap-san-economy` ドライバは使用できません。
-* 使用しないでください `ontap-nas-economy` データ保護、ディザスタリカバリ、モビリティのニーズが予想される場合。
+* PVC数がサポートされているONTAPボリュームの制限を超えると予想される場合にのみ、 `ontap-nas-economy`を使用してください。上記の説明およびlink:https://docs.netapp.com/us-en/ontap/volumes/storage-limits-reference.html["サポートされるONTAPの制限"^]を参照してください。
+* データ保護、ディザスタリカバリ、またはモビリティが必要になると予想される場合は、 `ontap-nas-economy`を使用しないでください。
 * ONTAP NASドライバでは、ONTAPボリュームの自動サイズ調整はサポートされていません。サポートされているSANドライバと構成の詳細については、link:ontap-autosize.html["ONTAPボリュームの自動拡張を設定"]を参照してください。
 
 

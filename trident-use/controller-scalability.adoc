@@ -55,6 +55,8 @@ Tridentは、複数のストレージドライバ間での同時実行性を向�
 * 「 olidfire -san 」
 
 
+ `ontap-nas-economy` および  `ontap-san-economy` の同時実行サポートは、Trident 26.02 でテクニカルプレビューとして導入され、Trident 26.06 で一般提供となりました。Trident 26.10 では、両方のドライバが GA で同時実行をサポートします。<<enable-controller-scalability,コントローラのスケーラビリティを有効にする>> で説明されているグローバル `enableConcurrency`オプションを使用して有効にします。ドライバごとの個別設定はありません。
+
 [NOTE]
 ====
  `google-cloud-netapp-volumes`と `google-cloud-netapp-volumes-san`のドライバーは異なります。Tridentは `google-cloud-netapp-volumes`のみをサポートします。バックエンドの設定や例では `google-cloud-netapp-volumes-san`を使用しないでください。

@@ -68,7 +68,7 @@ NOTE: 「vsadmin」のクレデンシャルを使用する場合はSVMのクレ�
 | 「 chapInitiatorSecret 」 | CHAP イニシエータシークレット。「 useCHAP = TRUE 」の場合は必須 | "" 
 
 
-| 「ラベル」 | ボリュームに適用する任意の JSON 形式のラベルのセット | "" 
+| 「ラベル」 | ONTAPストレージシステムのボリュームに適用する任意のJSON形式のラベルのセット。これらはストレージボリュームのラベルであり、PersistentVolume（PV）上のKubernetesラベルではありません。 | "" 
 
 
 | 「 chapTargetInitiatorSecret 」 | CHAP ターゲットイニシエータシークレット。「 useCHAP = TRUE 」の場合は必須 | "" 
@@ -109,17 +109,17 @@ NOTE: SVM でアグリゲートが更新されると、Trident コントロー�
 
 *ASA r2 システムには指定しないでください*。
 
-* `useBalancedPlacement`が `true`に設定されている場合は指定しないでください。*
+* `useBalancedPlacement`が `"true"`に設定されている場合は指定しないでください。*
  a| 
 ""
 
 
 
 | `useBalancedPlacement`  a| 
-新しいボリュームのアグリゲート選択を ONTAP に委任します [Boolean]。ONTAP 9.19.1 以降が必要で、 `useREST` を  `true` に設定する必要があります。 `aggregate` と組み合わせることはできません。
+新しいボリュームのアグリゲート選択をONTAPに委任します。有効にするには、文字列 `"true"`に設定します。ONTAP 9.19.1以降が必要であり、 `useREST`を `true`に設定する必要があります。 `aggregate`と組み合わせることはできません。
 
 要件と例については、link:ontap-balanced-placement.html["ONTAPバックエンドでバランスの取れた配置を使用する"]を参照してください。
-| 「偽」 
+| `"false"` 
 
 
 | 「 AggreglimitateUsage 」と入力します | 使用率がこの割合を超えている場合は、プロビジョニングが失敗します。Amazon FSx for NetApp ONTAPバックエンドを使用している場合は、を指定しないで `limitAggregateUsage`ください。指定されたと `vsadmin`には `fsxadmin`、アグリゲートの使用量を取得してTridentを使用して制限するために必要な権限が含まれていません。*ASA r2 システムには指定しないでください*。 | "" （デフォルトでは適用されません） 
@@ -435,7 +435,7 @@ managementLIF: 10.0.0.1
 svm: svm_iscsi
 username: vsadmin
 password: <password>
-useBalancedPlacement: true
+useBalancedPlacement: "true"
 ----
 ====
 .NVMe/TCPの例

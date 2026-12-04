@@ -101,11 +101,21 @@ ROXおよびRWXは、ファイルシステムボリュームモードでは使�
 「 xfs 」、「 ext3 」、「 ext4 」
 
 |===
+
+
+[[choosing-between-ontap-san-and-ontap-san-economy]]
+==  `ontap-san`と `ontap-san-economy`の選択
+
+ `ontap-san`ドライバは、各PVCに専用のFlexVolボリュームとLUNを作成します。代わりに、 `ontap-san-economy`ドライバは、FlexVolボリュームの共有プール内に各PVCをLUNとして作成します。 `lunsPerFlexvol`バックエンドオプションは、Tridentが各FlexVolに配置するLUNの最大数を制御します。デフォルトは100で、50から200の範囲で設定できます。
+
+複数のPVCがそれぞれFlexVolを `ontap-san-economy`と共有しているため、このドライバは、PVCごとに1つのONTAPボリュームを作成する環境よりも多くのPVCをサポートできます。これは、「サポートされているONTAPボリュームの制限よりも永続ボリュームの使用数が多い」という意味です：要求されたPVCの数がFlexVolボリュームのONTAP制限を超えるということであり、ストレージ容量やONTAP制限自体が増加するわけではありません。エコノミープールは引き続きFlexVolボリュームとLUNを使用し、それぞれのONTAP制限の対象となります。
+
+PVCの予想数からPVCごとに専用のFlexVolを割り当てることが非現実的であり、かつiSCSIが要件を満たす場合は、 `ontap-san-economy`を選択します。FCまたはNVMe/TCPが必要な場合、または各PVCに専用のFlexVolが必要な場合は、 `ontap-san`を使用します。FlexVolレベルの設定と操作は共有FlexVol内のすべてのLUNに適用されるため、economyドライバを選択する前にlink:../trident-reco/integrate-trident.html["TridentのKubernetesとの統合"]で機能の違いと制限事項を確認してください。
+
 [WARNING]
 ====
-* 使用 `ontap-san-economy` 永続的ボリュームの使用数が次の値よりも多いと予想される場合のみ link:https://docs.netapp.com/us-en/ontap/volumes/storage-limits-reference.html["サポートされるONTAPの制限"^]。
-* 使用 `ontap-nas-economy` 永続的ボリュームの使用数が次の値よりも多いと予想される場合のみ link:https://docs.netapp.com/us-en/ontap/volumes/storage-limits-reference.html["サポートされるONTAPの制限"^] および `ontap-san-economy` ドライバは使用できません。
-* 使用しないでください `ontap-nas-economy` データ保護、ディザスタリカバリ、モビリティのニーズが予想される場合。
+* PVC数がサポートされるONTAPボリュームの制限を超えることが予想され、かつiSCSIが要件を満たしている場合にのみ、 `ontap-san-economy`を使用してください。上記の説明とlink:https://docs.netapp.com/us-en/ontap/volumes/storage-limits-reference.html["サポートされるONTAPの制限"^]を参照してください。
+* データ保護、ディザスタリカバリ、またはモビリティが必要になると予想される場合は、 `ontap-nas-economy`を使用しないでください。
 * ONTAPボリュームの自動サイズ調整は、 `ontap-san`および `ontap-san-economy`でサポートされています。ONTAP NASドライバではサポートされていません。詳細および制限事項については、link:ontap-autosize.html["ONTAPボリュームの自動拡張を設定"]を参照してください。
 
 

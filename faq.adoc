@@ -447,7 +447,7 @@ Kubernetes ストレージリソースクォータは、ネットアップスト
 [[can-i-set-up-snapmirror-for-volumes-through-trident]]
 === Tridentを使用してボリューム用にSnapMirrorを設定できますか。
 
-現時点では、 SnapMirror は ONTAP CLI または OnCommand System Manager を使用して外部に設定する必要があります。
+はい。Tridentは、 `TridentMirrorRelationship`リソースを使用して、ボリュームレベルのSnapMirror関係を作成および管理できます。サポートされているドライバとセットアップ手順については、link:trident-use/vol-volume-replicate.html["SnapMirrorによるボリュームのレプリケート"]を参照してください。SVMレベルのSnapMirrorレプリケーションは、ONTAPを使用してTridentの外部で設定する必要があります。
 
 
 

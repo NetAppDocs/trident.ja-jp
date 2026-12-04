@@ -56,7 +56,7 @@ Kubernetes CRDとKubernetesクラスタetcdスナップショットを使用し�
 [[svm-replication-and-recovery]]
 == SVMのレプリケーションとリカバリ
 
-Tridentではレプリケーション関係を設定できませんが、ストレージ管理者はを使用してSVMをレプリケートできます https://docs.netapp.com/us-en/ontap/data-protection/snapmirror-svm-replication-concept.html["ONTAP SnapMirrorの略"^]。
+Tridentは、SVMレベルのSnapMirrorレプリケーション関係を設定しません。ストレージ管理者は、SVMをレプリケートするために https://docs.netapp.com/us-en/ontap/data-protection/snapmirror-svm-replication-concept.html["ONTAP SnapMirrorの略"^]を使用する必要があります。
 
 災害が発生した場合は、 SnapMirror デスティネーション SVM をアクティブ化してデータの提供を開始できます。システムがリストアされたら、プライマリに戻すことができます。
 
@@ -75,7 +75,7 @@ SnapMirror SVMレプリケーション機能を使用する場合は、次の点
 
 を使用できます link:https://docs.netapp.com/us-en/ontap/data-protection/snapmirror-svm-replication-workflow-concept.html["ONTAP：SnapMirrorレプリケーション"^] をクリックしてSVMレプリケーション関係を作成します。
 
-SnapMirrorでは、レプリケートする対象を制御するオプションを設定できます。プリフォーム時に選択したオプションを知っておく必要が<<Tridentを使用したSVMのリカバリ>>あります。
+SnapMirrorでは、複製対象を制御するためのオプションを設定できます。選択したオプションは<<Tridentを使用したSVMのリカバリ>>に影響するため、記録しておいてください。
 
 * link:https://docs.netapp.com/us-en/ontap/data-protection/replicate-entire-svm-config-task.html["-identity-preserve trueを指定します"^] SVMの設定全体をレプリケートします。
 * link:https://docs.netapp.com/us-en/ontap/data-protection/exclude-lifs-svm-replication-task.html["-discard-configs network"^] LIFと関連ネットワークの設定を除外します。
@@ -91,7 +91,7 @@ Tridentでは、SVMの障害は自動的に検出されません。災害が発�
 
 .手順
 . スケジュールされた実行中のSnapMirror転送をキャンセルし、レプリケーション関係を解除し、ソースSVMを停止してからSnapMirrorデスティネーションSVMをアクティブ化します。
-. を指定した場合 `-identity-preserve false` または `-discard-config network` SVMレプリケーションを設定する場合は、を更新します `managementLIF` および `dataLIF` をTridentバックエンド定義ファイルに追加します。
+. SVMレプリケーションの設定時に `-identity-preserve false`または `-discard-configs network`を指定した場合は、Tridentバックエンド定義ファイル内の `managementLIF`および `dataLIF`を更新します。
 . 確認します `storagePrefix` は、Tridentバックエンド定義ファイルに含まれています。このパラメータは変更できません。省略しています `storagePrefix` バックエンドの更新が失敗するように原因します。
 . 次のコマンドを使用して、必要なすべてのバックエンドを更新して新しいデスティネーションSVM名を反映します。
 +
@@ -99,7 +99,7 @@ Tridentでは、SVMの障害は自動的に検出されません。災害が発�
 ----
 ./tridentctl update backend <backend-name> -f <backend-json-file> -n <namespace>
 ----
-. を指定した場合 `-identity-preserve false` または `discard-config network`、すべてのアプリケーションポッドをバウンスする必要があります。
+.  `-identity-preserve false`または `-discard-configs network`を指定した場合は、デスティネーションSVMのネットワーク構成を使用して再接続されるように、アプリケーションポッドを再起動します。
 +
 
 NOTE: を指定する `-identity-preserve true`と、デスティネーションSVMがアクティブ化されたときに、Tridentによってプロビジョニングされたすべてのボリュームからデータの提供が開始されます。
@@ -108,15 +108,60 @@ NOTE: を指定する `-identity-preserve true`と、デスティネーション
 
 
 
+[[planned-migration-using-svm-dr]]
+=== SVM-DRを使用した計画的な移行
+
+このワークフローを使用して、SVM-DR関係を使用し、Tridentで管理されているNFSまたはiSCSIワークロードをデスティネーションONTAPアレイに移動します。SVMのレプリケーションとスイッチオーバーはONTAPで設定および実行されます。TridentはSVM-DR関係を作成またはアクティブ化しません。
+
+このワークフローは、以下のTridentドライバに適用されます：
+
+[cols="1,2,2"]
+|===
+| プロトコル | 標準ドライバー | Economyドライバ 
+
+
+| NFS | `ontap-nas`（PVCあたりのFlexVol） | `ontap-nas-economy`（共有FlexVols内のqtree） 
+
+
+| iSCSI | `ontap-san` （PVCあたりのFlexVol内のLUN） | `ontap-san-economy` （共有FlexVols内の複数のLUN） 
+|===
+.作業を開始する前に
+* 送信元と宛先のONTAPシステムがSVM-DRのONTAP要件を満たしており、ピアリングされていて到達可能であることを確認します。link:https://docs.netapp.com/us-en/ontap/data-protection/snapmirror-svm-replication-workflow-concept.html["ONTAP SVMレプリケーションワークフロー"^]に従って、関係を設定します。
+* <<SVMのレプリケーションとリカバリ>>で説明されているように、各SVMに対して個別のTridentバックエンドを作成します。 `storagePrefix`を含む、既存のバックエンド構成を維持します。Tridentでは、バックエンドの作成後に `storagePrefix`を変更することはできません。
+*  `-identity-preserve true`または `-identity-preserve false`のどちらを使用するかを決定します。 `-identity-preserve false`または `-discard-configs network`を使用する場合は、アクティブ化のあとにバックエンドLIFを更新し、アプリケーションポッドを再起動するように計画してください。
+* ワーカーノードが宛先のNFSまたはiSCSIデータLIFにアクセスできることを確認してください。iSCSIの場合、宛先パスとCHAP構成がノードから使用可能であることも確認してください。
+
+
+.手順
+. アプリケーションの復旧要件に応じて、アプリケーションの書き込みとワークロードを静止または停止します。
+. ONTAPで、最終的なSnapMirror更新と、デスティネーションSVMへの計画的なスイッチオーバーを実行します。正確なONTAPコマンドと確認手順については、ONTAPのワークフローに従ってください。
+. 宛先SVMがアクティブになったら、宛先SVMを使用するようにTridentバックエンド定義を更新します。 `-identity-preserve false`または `-discard-configs network`を指定した場合は、 `managementLIF`および `dataLIF`も更新します。既存の `storagePrefix`は保持します。
++
+ `tridentctl`で管理されているバックエンドの場合は、次を使用して更新します：
+
++
+[listing]
+----
+./tridentctl update backend <backend-name> -f <backend-json-file> -n <namespace>
+----
++
+ `TridentBackendConfig`で管理されているバックエンドの場合は、代わりにそのリソースを更新して適用してください。
+
+. バックエンドがオンラインであることを確認してください。たとえば、 `tridentctl get backend -n <namespace>`を使用するか、対応する `TridentBackendConfig`のステータスを確認してください。
+. 既存のPVCがバインドされた状態を維持し、アプリケーションがそれらのデータを読み書きできることを確認してください。ワークロードを再開する前に、NFSマウントまたはiSCSIセッションが宛先SVMを使用していることを確認してください。
+.  `-identity-preserve false`または `-discard-configs network`を指定した場合は、宛先パスが利用可能であることを確認してから、アプリケーションポッドを再起動してください。
+
+
+既存のTrident管理ボリュームを引き続き使用する場合は、複製されたボリュームを新しいPVCとしてインポートしないでください。災害時のフェイルオーバーまたはフェイルバックの場合は、ONTAP管理者と連携してSnapMirrorの再同期とSVMのアクティブ化を調整し、必要に応じてTridentバックエンドをアクティブなSVMに更新してください。
+
+
+
 [[volume-replication-and-recovery]]
 == ボリュームのレプリケーションとリカバリ
 
-TridentではSnapMirrorレプリケーション関係を設定できませんが、ストレージ管理者はを使用して、Tridentで作成されたボリュームをレプリケートできますlink:https://docs.netapp.com/us-en/ontap/data-protection/snapmirror-disaster-recovery-concept.html["ONTAP SnapMirrorのレプリケーションとリカバリ"^]。
+Tridentは、 `TridentMirrorRelationship`リソースを使用して、ボリュームレベルのSnapMirror関係の作成と管理をサポートします。サポートされているドライバー、要件、手順については、link:../trident-use/vol-volume-replicate.html["SnapMirrorによるボリュームのレプリケート"]を参照してください。
 
-その後、を使用して、リカバリしたボリュームをTridentにインポートできますlink:../trident-use/vol-import.html["tridentctlボリュームインポート"]。
-
-
-NOTE: ボリュームインポートは `ontap-san-economy`ドライバでサポートされています。 `ontap-nas-economy`ドライバを使用したQtreeのインポートはテクニカルプレビュー機能であり、本番環境での使用はサポートされていません。 `ontap-nas-flexgroup`ドライバでのインポートはサポートされていません。詳細については、link:../trident-use/vol-import.html["Tridentボリュームのインポート"]を参照してください。
+SVMレベルのディザスタリカバリについては、<<SVMのレプリケーションとリカバリ>>を参照してください。ストレージレベルのリカバリワークフローのあと、link:../trident-use/vol-import.html["Tridentボリュームのインポート"]を使用してサポートされているボリュームをTridentにインポートできます。ボリュームのインポートは、 `ontap-nas`、 `ontap-nas-flexgroup`、 `ontap-san`、および `ontap-san-economy`でサポートされています。 `ontap-nas-economy`を使用したqtreeのインポートはTech Preview機能であり、本番環境での使用はサポートされていません。ドライバ固有の詳細と手順については、link:../trident-use/vol-import.html["Tridentボリュームのインポート"]を参照してください。
 
 
 

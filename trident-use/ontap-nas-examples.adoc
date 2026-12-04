@@ -66,7 +66,7 @@ NOTE: NetApp AFXシステムの場合のみ `ontap-nas`サポートされてい�
 | 「 autoExportCI` 」 | が有効な場合にKubernetesのノードIPをフィルタリングするCIDRのリスト `autoExportPolicy`。オプションと `autoExportCIDRs`オプションを使用する `autoExportPolicy`と、Tridentでエクスポートポリシーを自動的に管理できます。 | ["0.0.0.0/0","::/0"]' 
 
 
-| 「ラベル」 | ボリュームに適用する任意の JSON 形式のラベルのセット | "" 
+| 「ラベル」 | ONTAPストレージシステムのボリュームに適用する任意のJSON形式のラベルのセット。これらはストレージボリュームのラベルであり、PersistentVolume（PV）上のKubernetesラベルではありません。 | "" 
 
 
 | 「 clientCertificate 」をクリックします | クライアント証明書の Base64 エンコード値。証明書ベースの認証に使用されます | "" 
@@ -100,19 +100,19 @@ NOTE: SVMでアグリゲートが更新されると、Trident コントローラ
 
 *AFX ストレージ システムには指定しないでください。*
 
-* `useBalancedPlacement`が `true`に設定されている場合は指定しないでください。*
+* `useBalancedPlacement`が `"true"`に設定されている場合は指定しないでください。*
  a| 
 ""
 
 
 
 | `useBalancedPlacement`  a| 
-新しいボリュームのアグリゲート選択を ONTAP に委任します [Boolean]。ONTAP 9.19.1 以降が必要で、 `useREST` を  `true` に設定する必要があります。 `aggregate` と組み合わせることはできません。
+新しいボリュームのアグリゲート選択をONTAPに委任します。有効にするには、文字列 `"true"`に設定します。ONTAP 9.19.1以降が必要であり、 `useREST`を `true`に設定する必要があります。 `aggregate`と組み合わせることはできません。
 
 要件と例については、link:ontap-balanced-placement.html["ONTAPバックエンドでバランスの取れた配置を使用する"]を参照してください。
 
-*指定されている場合は、ONTAP 9.19.1以降のAFXストレージシステムでは常に `true`に設定されます。*
-| `false`; `true` ONTAP 9.19.1以降のAFXストレージシステムの場合 
+*指定されている場合は、ONTAP 9.19.1以降のAFXストレージシステムでは常に `"true"`に設定されます。*
+| `"false"`; `"true"` ONTAP 9.19.1以降のAFXストレージシステムの場合 
 
 
 | 「 AggreglimitateUsage 」と入力します | 使用率がこのパーセンテージを超える場合、プロビジョニングは失敗します。* Amazon FSx for ONTAPには適用されません*。*AFX ストレージ システムには指定しないでください。* | "" （デフォルトでは適用されません） 
@@ -403,7 +403,7 @@ dataLIF: 10.0.0.2
 svm: svm_nfs
 username: vsadmin
 password: password
-useBalancedPlacement: true
+useBalancedPlacement: "true"
 ----
 ====
 .IPv6アドレスの例

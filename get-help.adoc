@@ -111,7 +111,7 @@ link:https://docs.netapp.com/us-en/trident-2304/index.html["23.04"^]
 [[netapp-technical-support]]
 == NetAppテクニカルサポート
 
-Tridentのサポートが必要な場合は、を使用してサポートバンドルを作成し `tridentctl logs -a -n trident`、に送信してください `NetApp Support <Getting Help>`。
+Tridentのヘルプが必要な場合は、 `tridentctl logs -a -n trident`を実行してサポートバンドルを作成してください。サポートケースをオープンする際は、バンドルを添付するか、NetAppサポート担当者に提供してください。ケースをオープンするには、link:https://www.netapp.com/company/contact-us/support/["ネットアップサポート"^]にお問い合わせください。
 
 
 

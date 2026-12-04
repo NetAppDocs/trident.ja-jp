@@ -21,6 +21,7 @@ Trident Protect を使用して、スナップショットまたはバックア�
 * アプリケーションを復元すると、そのアプリケーションに設定されているすべての実行フックがアプリケーションとともに復元されます。リストア後の実行フックがある場合は、リストア処理の一環として自動的に実行されます。
 * qtreeボリュームでは、バックアップから別のネームスペースまたは元のネームスペースへの復元がサポートされています。ただし、スナップショットから別のネームスペースまたは元のネームスペースへの復元はサポートされていません。
 * 詳細設定を使用して復元操作をカスタマイズできます。詳細については、 link:../trident-protect/trident-protect-restore-settings.html["高度なTrident Protect復元設定を使用する"]。
+* 復元カスタムリソースで注釈を使用すると、リソースの削除や、どのネームスペースの注釈またはラベルを復元するかを制御できます。詳細およびサポートされているカスタムリソースについては、link:../trident-protect/trident-protect-restore-settings.html#supported-annotations["サポートされている注釈"]を参照してください。
 * アーカイブからすべての名前空間リソースを復元せずに特定のKubeVirt仮想マシン（VM）を復元するには、復元CR の `includedVirtualMachines`フィールドを使用します。サポートされているCR、フィールドリファレンス、およびYAMLの例については、link:trident-protect-kubevirt-vms.html["KubeVirt 仮想マシンを Trident Protect で保護する"]を参照してください。
 
 

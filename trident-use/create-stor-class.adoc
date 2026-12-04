@@ -19,7 +19,11 @@ Kubernetes StorageClassオブジェクトを設定してストレージクラス
 [[configure-a-kubernetes-storageclass-object]]
 == Kubernetes StorageClassオブジェクトの設定
 
-は、 https://kubernetes.io/docs/concepts/storage/storage-classes/["Kubernetes StorageClassオブジェクト"^]そのクラスで使用されるプロビジョニングツールとしてTridentを識別し、ボリュームのプロビジョニング方法をTridentに指示します。例：
+ https://kubernetes.io/docs/concepts/storage/storage-classes/["Kubernetes StorageClassオブジェクト"^]は、プロビジョナーとしてTridentを識別し、Tridentがボリュームをプロビジョニングする方法を指定します。
+
+ `media`パラメータは、NASドライバを含め、オプションです。指定すると、要求されたメディアタイプ（(`hdd`、 `hybrid`、または `ssd`）をアドバタイズするストレージプールにフィルタリングされます。プールは、他のStorageClass要件も満たしている必要があります。すべての要件を満たすプールがない場合、Tridentはボリュームをプロビジョニングできません。メディアタイプでプールをフィルタリングする必要がないかぎり、 `media`は省略してください。
+
+以下の例では `media`を指定していません：
 
 [source, yaml]
 ----
@@ -33,7 +37,6 @@ mountOptions:
   - nolock
 parameters:
   backendType: "ontap-nas"
-  media: "ssd"
 allowVolumeExpansion: true
 volumeBindingMode: Immediate
 ----

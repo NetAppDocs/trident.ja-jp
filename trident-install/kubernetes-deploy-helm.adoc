@@ -54,7 +54,7 @@ link:kubernetes-deploy.html#before-you-begin["導入の前提条件"]に加え�
 ----
 helm repo add netapp-trident https://netapp.github.io/trident-helm-chart
 ----
-.  `helm install`を使用して、次の例のようにデプロイメントの名前を指定します。ここで、 `100.2610.0`はインストールするTridentのバージョンです。
+.  `helm install` を使用して、デプロイメントの名前を指定します。以下の例では、Trident 26.10用のHelmチャートバージョン `100.2610.0`を使用しています。
 +
 [listing]
 ----
@@ -89,7 +89,7 @@ NOTE: すでにTridentの名前空間を作成している場合'--create-namesp
 コマンドラインでオーバーライドを指定します。
 
 |===
-たとえば、 `debug`のデフォルト値を変更するには、次のコマンドを実行します。ここで、 `100.2610.0`はインストールするTridentのバージョンです：
+たとえば、 `debug`のデフォルト値を変更するには、Trident 26.10のHelmチャートバージョン `100.2610.0`を使用して次のコマンドを実行します：
 
 [listing]
 ----

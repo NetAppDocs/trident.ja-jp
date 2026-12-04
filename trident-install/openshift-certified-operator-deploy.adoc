@@ -21,6 +21,9 @@ summary: Red Hat OpenShiftをご利用の場合、認定Tridentオペレータ�
 IMPORTANT: アンインストールプロセス中に `TridentOrchestrator`カスタムリソース（CR）を削除しないでください。 `TridentOrchestrator`CRは、認定オペレーターをインストールした後に必要なバックエンドとストレージクラスの設定を保持します。
 
 
+NOTE:  `TridentOrchestrator` CR で `k8sTimeout`を設定する場合は、秒数を整数で指定してください（例： `180`）。 `s` (`180s`などの期間サフィックスを付加しないでください（無効です）。
+
+
 
 [[switch-from-the-community-operator]]
 == コミュニティオペレーターから切り替える

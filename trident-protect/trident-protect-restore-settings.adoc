@@ -131,11 +131,29 @@ storageClassMapping:
 [[supported-annotations]]
 == サポートされている注釈
 
-このセクションでは、システムのさまざまな動作を設定するためにサポートされているアノテーションの一覧を示します。ユーザーがアノテーションを明示的に設定しない場合、システムはデフォルト値を使用します。
+このセクションでは、システム内のさまざまな動作を設定するためにサポートされているアノテーションを一覧表示します。該当するカスタムリソースの `metadata.annotations`の下にこれらを追加します。アノテーションが明示的に設定されていない場合、システムはデフォルト値を使用します。
 
-[cols="1,1,3,1"]
+[cols="1,1,4,2"]
 |===
 | アノテーション | を入力します | 説明 | デフォルト値 
+
+
+| protect.trident.netapp.io/delete-exclusion-list-add | 文字列 | 組み込みの除外に加えて、ResourceDeleteから除外する（つまり、削除されないようにする）カンマ区切りの `group/Kind`エントリ。コアAPIの種類については、 `Kind`または `/Kind`を使用します。環境 `BackupInplaceRestore`、 `SnapshotInplaceRestore`、 `ReplicateSnapshotRestore`、 `ShutdownSnapshot`、および `AppMirrorRelationship`。 | 未設定 
+
+
+| protect.trident.netapp.io/delete-exclusion-list-remove | 文字列 | カンマ区切り `group/Kind`のエントリをResourceDelete除外リストから削除することで、それらの種類を削除できるようになります。例： `route.openshift.io/Route`。コアAPIの種類については、 `Kind`または `/Kind`を使用します。環境 `BackupInplaceRestore`、 `SnapshotInplaceRestore`、 `ReplicateSnapshotRestore`、 `ShutdownSnapshot`、および `AppMirrorRelationship`。 | 未設定 
+
+
+| protect.trident.netapp.io/restore-namespace-annotations-exclusion-add | 文字列 | リストア時にアーカイブからコピーされないように除外する、カンマ区切りのネームスペースアノテーションキー。環境 `BackupRestore`、 `SnapshotRestore`、 `BackupInplaceRestore`、 `SnapshotInplaceRestore`、 `ReplicateSnapshotRestore`、および `AppMirrorRelationship`。 | 未設定 
+
+
+| protect.trident.netapp.io/restore-namespace-annotations-exclusion-remove | 文字列 | 本来であれば除外される場合でも復元する、カンマ区切りのネームスペースアノテーションキー。環境 `BackupRestore`、 `SnapshotRestore`、 `BackupInplaceRestore`、 `SnapshotInplaceRestore`、 `ReplicateSnapshotRestore`、および `AppMirrorRelationship`。 | 未設定 
+
+
+| protect.trident.netapp.io/restore-skip-all-namespace-annotations | 文字列 | リストア中にアーカイブからすべてのネームスペースアノテーションをコピーしないようにするには、 `"true"`に設定します。環境 `BackupRestore`、 `SnapshotRestore`、 `BackupInplaceRestore`、 `SnapshotInplaceRestore`、 `ReplicateSnapshotRestore`、および `AppMirrorRelationship`。 | 未設定 
+
+
+| protect.trident.netapp.io/restore-skip-all-namespace-labels | 文字列 | リストア時にアーカイブからすべてのネームスペースラベルをコピーするのをスキップするには、 `"true"`に設定します。環境 `BackupRestore`、 `SnapshotRestore`、 `BackupInplaceRestore`、 `SnapshotInplaceRestore`、 `ReplicateSnapshotRestore`、および `AppMirrorRelationship`。 | 未設定 
 
 
 | 保護.trident.netapp.io/データムーバータイムアウト秒 | 文字列 | データ ムーバー操作を停止できる最大時間 (秒単位)。 | 「300」 

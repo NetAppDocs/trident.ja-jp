@@ -19,7 +19,7 @@ Trident は、Kubernetes ユーザーにボリュームを作成後に拡張す�
 [[expand-an-iscsi-volume]]
 == iSCSI ボリュームを展開します
 
-CSI プロビジョニングを使用して、 iSCSI Persistent Volume （ PV ）を拡張できます。
+要求されたストレージサイズを増やすことで、iSCSI PersistentVolumeClaim（PVC）を拡張できます。その後、KubernetesとCSIプロビジョナーは、バインドされた永続ボリューム（PV）とそのバッキングストレージを拡張します。
 
 
 NOTE: iSCSI ボリュームの拡張は 'ONTAP-SAN''ONTAP-SAN-エコノミー ''olidfire-SAN' ドライバによってサポートされており 'Kubernetes 1.16 以降が必要です
@@ -90,7 +90,7 @@ pvc-8a814d62-bd58-4253-b0d1-82f2885db671   1Gi        RWO            Delete     
 [[step-3-define-a-pod-that-attaches-the-pvc]]
 === 手順 3 ： PVC を接続するポッドを定義します
 
-サイズを変更するポッドにPVを接続します。iSCSI PV のサイズ変更には、次の 2 つのシナリオがあります。
+PVCをポッドにアタッチします。iSCSIボリュームを拡張する場合、次の2つのシナリオが考えられます：
 
 * PVがポッドに接続されている場合、Tridentはストレージバックエンド上のボリュームを拡張し、デバイスを再スキャンして、ファイルシステムのサイズを変更します。
 * 接続されていないPVのサイズを変更しようとすると、Tridentはストレージバックエンド上のボリュームを拡張します。PVC がポッドにバインドされると、 Trident はデバイスを再スキャンし、ファイルシステムのサイズを変更します。展開操作が正常に完了すると、 Kubernetes は PVC サイズを更新します。
@@ -122,10 +122,10 @@ Mounted By:    ubuntu-pod
 ----
 
 
-[[step-4-expand-the-pv]]
-=== ステップ 4 ： PV を展開します
+[[step-4-expand-the-pvc]]
+=== ステップ4：PVCを拡張する
 
-1Gi から 2Gi に作成された PV のサイズを変更するには、 PVC の定義を編集し、「 PEC.resources.request.storage 」を 2Gi に更新します。
+PVCを1Giから2Giに拡張するには、PVCを編集して `spec.resources.requests.storage`を `2Gi`に更新します。
 
 [listing]
 ----
@@ -187,7 +187,7 @@ tridentctl get volumes -n trident
 [[expand-an-fc-volume]]
 == FC ボリュームを拡張します
 
-CSIプロビジョニングツールを使用して、FC永続ボリューム（PV）を拡張できます。
+要求されたストレージサイズを増やすことで、FC PersistentVolumeClaim（PVC）を拡張できます。その後、KubernetesとCSIプロビジョナーは、バインドされた永続ボリューム（PV）とそのバックエンドストレージを拡張します。
 
 
 NOTE: FCボリュームの拡張はドライバでサポートされ `ontap-san`ており、Kubernetes 1.16以降が必要です。
@@ -258,7 +258,7 @@ pvc-8a814d62-bd58-4253-b0d1-82f2885db671   1Gi        RWO            Delete     
 [[step-3-define-a-pod-that-attaches-the-pvc]]
 === 手順 3 ： PVC を接続するポッドを定義します
 
-サイズを変更するポッドにPVを接続します。FC PVのサイズを変更する場合は、次の2つのシナリオが考えられます。
+PVCをポッドにアタッチします。FCボリュームを拡張する場合、次の2つのシナリオが考えられます：
 
 * PVがポッドに接続されている場合、Tridentはストレージバックエンド上のボリュームを拡張し、デバイスを再スキャンして、ファイルシステムのサイズを変更します。
 * 接続されていないPVのサイズを変更しようとすると、Tridentはストレージバックエンド上のボリュームを拡張します。PVC がポッドにバインドされると、 Trident はデバイスを再スキャンし、ファイルシステムのサイズを変更します。展開操作が正常に完了すると、 Kubernetes は PVC サイズを更新します。
@@ -290,10 +290,10 @@ Mounted By:    ubuntu-pod
 ----
 
 
-[[step-4-expand-the-pv]]
-=== ステップ 4 ： PV を展開します
+[[step-4-expand-the-pvc]]
+=== ステップ4：PVCを拡張する
 
-1Gi から 2Gi に作成された PV のサイズを変更するには、 PVC の定義を編集し、「 PEC.resources.request.storage 」を 2Gi に更新します。
+PVCを1Giから2Giに拡張するには、PVCを編集して `spec.resources.requests.storage`を `2Gi`に更新します。
 
 [listing]
 ----
@@ -362,7 +362,7 @@ Tridentは、プロビジョニングされたNFS PVのボリューム拡張を�
 [[step-1-configure-the-storageclass-to-support-volume-expansion]]
 === 手順 1 ：ボリュームの拡張をサポートするようにストレージクラスを設定する
 
-NFS PV のサイズを変更するには ' まず 'allowVolumeExpansion フィールドを true に設定してボリュームを拡張できるようにストレージ・クラスを構成する必要があります
+NFS PVC を拡張するには、管理者はまず、 `allowVolumeExpansion`フィールドを `true`に設定して、ボリュームの拡張を許可するようにストレージクラスを設定する必要があります：
 
 [listing]
 ----
@@ -418,10 +418,10 @@ pvc-08f3d561-b199-11e9-8d9f-5254004dfdb7   20Mi       RWO            Delete     
 ----
 
 
-[[step-3-expand-the-pv]]
-=== ステップ 3 ： PV を展開します
+[[step-3-expand-the-pvc]]
+=== ステップ3：PVCを拡張する
 
-新しく作成した20 MiBのPVを1 GiBにサイズ変更するには、PVCを編集して設定します。  `spec.resources.requests.storage` 1 GiBまで:
+新しく作成した20 MiBのPVCを1 GiBに拡張するには、PVCを編集して `spec.resources.requests.storage`を `1Gi`に設定します：
 
 [listing]
 ----

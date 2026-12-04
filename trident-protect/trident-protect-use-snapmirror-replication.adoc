@@ -103,6 +103,9 @@ NOTE: 復元またはフェイルオーバー操作を実行する場合、 `res
 
 |===
 
+NOTE:  `AppMirrorRelationship`の注釈を使用して、レプリケーション処理中に復元されるResourceDeleteの除外とネームスペースのメタデータを制御できます。詳細については、link:trident-protect-restore-settings.html#supported-annotations["サポートされている注釈"]を参照してください。
+
+
 NOTE: データ保護操作中にファイルシステムをフリーズおよびフリーズ解除するようにTrident Protect を構成できます。link:trident-protect-requirements.html#protecting-data-with-kubevirt-vms["Trident Protect によるファイルシステムのフリーズ設定の詳細"]。
 
 

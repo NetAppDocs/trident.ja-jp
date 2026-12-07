@@ -4,7 +4,7 @@ permalink: trident-docker/known-issues-docker.html
 keywords: known issues, trident, trident for docker, docker 
 summary: ここでは、TridentでDockerを使用する際の既知の問題について説明します。 
 ---
-= 既知の問題および制限事項
+= Trident for Docker：既知の問題と制限事項
 :hardbreaks:
 :allow-uri-read: 
 :icons: font

@@ -4,7 +4,7 @@ permalink: trident-reference/k8s-concepts.html
 keywords: kubernetes, clusters, master, compute, architecture 
 summary: Kubernetes システムの構成要素の詳細をご確認ください。 
 ---
-= Kubernetes の概念
+= Trident Kubernetesの概念
 :hardbreaks:
 :allow-uri-read: 
 :icons: font

@@ -1330,7 +1330,7 @@ IMPORTANT: TridentでKubernetes 1.27がサポートされるようになりま�
 .Trident
 * ONTAP NASストレージドライバに、Amazon FSx for NetApp ONTAPを使用したSMBボリュームのサポートが追加されました。
 * SMBボリュームの使用時のNTFS権限のサポートが追加されました。
-* CVSサービスレベルを使用したGCPボリュームのストレージプールのサポートが追加されました。
+* サービスレベルが異なるGoogle Cloudボリュームのストレージプールに対するサポートを追加しました。
 * FlexGroupをONTAP-NAS-flexgroupストレージドライバで作成する際のflexgroupAggregateListのオプション使用がサポートされるようになりました。
 * 複数のFlexVolボリュームを管理する場合、ONTAP NASエコノミーストレージドライバのパフォーマンスが向上
 * すべてのONTAP NASストレージドライバに対してデータLIFの更新を有効にしました。
@@ -1449,7 +1449,7 @@ IMPORTANT: TridentでKubernetes 1.27がサポートされるようになりま�
 [[removals]]
 === 削除します
 
-* AWS CVSドライバ（22.04以降で廃止）が削除されました。
+* 従来のAWSクラウドボリュームドライバ（バージョン22.04で非推奨）は削除されました。
 * Kubernetes
 +
 ** ノードのポッドから不要なSYS_Admin機能を削除。
@@ -1577,7 +1577,7 @@ WARNING: v21.10.0 リリースには、ノードが削除されてから Kuberne
 [[fixes]]
 === の修正
 
-* GCP CVS バックエンドでボリュームをインポートする際の競合状態が修正され、インポートに失敗することがありました。
+* Google Cloudストレージバックエンドでボリュームのインポートが失敗する可能性のある、潜在的な競合状態を修正しました。
 * ノードを削除してから Kubernetes クラスタ（ GitHub 問題 669 ）に再度追加するときに、 Trident コントローラを CrashLoopBackOff 状態にする問題を修正しました。
 * SVM 名を指定しなかった場合に問題が検出されないという問題を修正しました（ GitHub 問題 612 ）。
 
@@ -1613,8 +1613,8 @@ WARNING: v21.10.0 リリースには、ノードが削除されてから Kuberne
 [[enhancements]]
 === 拡張機能
 
-* GCP - CVS パフォーマンスボリュームに対する「 unixPermissions 」オプションのサポートが追加されました。
-* GCP でのスケール最適化 CVS ボリュームのサポートが 600GiB から 1TiB に追加されました。
+* Google Cloudのパフォーマンスサービスレベルボリュームでの `unixPermissions`オプションのサポートを追加しました。
+* Google Cloud 上で、600 GiB から 1 TiB の範囲のスケール最適化ボリュームのサポートを追加しました。
 * Kubernetes 関連の機能拡張：
 +
 ** Kubernetes 1.22 のサポートが追加されました。

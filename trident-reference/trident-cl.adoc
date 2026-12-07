@@ -4,7 +4,7 @@ permalink: trident-reference/trident-cl.html
 keywords: command-line, options, logging, kubernetes, docker, ports 
 summary: Tridentは、Tridentオーケストレーションツール用のいくつかのコマンドラインオプションを公開し、特定のポートを介して通信します。 
 ---
-= コマンドラインオプション
+= Tridentコマンドラインオプション
 :hardbreaks:
 :allow-uri-read: 
 :icons: font

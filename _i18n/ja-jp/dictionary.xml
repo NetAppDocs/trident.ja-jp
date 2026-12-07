@@ -13,7 +13,6 @@
   <block id="1fdf61a8f946268990d8e15dd9069a6d" category="paragraph"><block ref="eca39b018af81e7b5c8e71b5b4aa3790" category="inline-link-rx"></block> ストレージ管理者は、パフォーマンスを保証し、ストレージの設置面積を合理化することで、ワークロードを統合できます。Element と API を組み合わせることでストレージ管理のあらゆる要素を自動化できるため、ストレージ管理者は少ない労力で多くの作業を行うことができます。</block>
   <block id="7450cfde7058dc5e1f7909d0280fd7ae" category="section-title">Azure NetApp Files の特長</block>
   <block id="5ee08ab883e000ce6b739dbb0b6ff376" category="summary">Kubernetes システムの構成要素の詳細をご確認ください。</block>
-  <block id="607ae6360b32f1bd6e559e915d414fab" category="doc">Kubernetes の概念</block>
   <block id="d60f0fff1c23a02458849862f593357e" category="inline-link">Kubernetes システム</block>
   <block id="a7018a5fd7b610274c7786aa5402e64d" category="paragraph">のコンポーネントの詳細については、を参照してください<block ref="f01a74527fa0343e793eb393c9d4809a" category="inline-link-rx"></block>。</block>
   <block id="7d4fab76513c90b603a722620cde60fe" category="doc">コマンドラインオプション</block>
@@ -1008,8 +1007,6 @@
   <block id="1077a1a91a96498c2f56bc630e632eee" category="list-text">Snapshot サイズの計算方法を固定（ GitHub 問題 611 ）。</block>
   <block id="27b76ffa775f907a1fd51f21a669551b" category="list-text">Kubernetes API サーバにアクセスできない場合に、 Trident オペレータが更新を停止するよう修正しました（ GitHub 問題 599 ）。</block>
   <block id="c1748037d10cffabb8e95e4ccf77c613" category="section-title">拡張機能</block>
-  <block id="1f9e922b6eff6cb06fca1ed9137eed38" category="list-text">GCP - CVS パフォーマンスボリュームに対する「 unixPermissions 」オプションのサポートが追加されました。</block>
-  <block id="294b850a76a040c20913e76c2fe6589a" category="list-text">GCP でのスケール最適化 CVS ボリュームのサポートが 600GiB から 1TiB に追加されました。</block>
   <block id="0333eb54465646b87754facff75fdb5f" category="list-text">Kubernetes 関連の機能拡張：</block>
   <block id="c32aa411caa1ffd0e30a271f5be834d9" category="list-text">Kubernetes 1.22 のサポートが追加されました。</block>
   <block id="fa1fd8841173fa7ccde5059fb7c2f903" category="list-text">Trident の operator と Helm チャートを Kubernetes 1.22 （ GitHub 問題 628 ）と連携させるように設定</block>
@@ -1160,7 +1157,6 @@
   <block id="dd72ade865d731ba8f6a6fc4c8ccd86f" category="list-text">ドライバインスタンスごとに Docker ボリュームをプロビジョニングします。</block>
   <block id="8e2044cc9d4e8f515ad4809a68d75465" category="paragraph">たとえば、 NFS の場合：</block>
   <block id="d39eb6e4299503c5d451d19b9645be42" category="paragraph">たとえば、 iSCSI の場合：</block>
-  <block id="3a3b7ac2e39541ea05707ccd6eb054d4" category="doc">既知の問題および制限事項</block>
   <block id="8bb35988eac5a841d2af092365f1aa42" category="section-title">Trident Docker Volume Plugin を旧バージョンから 20.10 以降にアップグレードすると、該当するファイルエラーまたはディレクトリエラーなしでアップグレードが失敗します。</block>
   <block id="7aebfa1e2291377e040de92d7f7f335f" category="list-title">回避策</block>
   <block id="f49f11bc5398ac13e500d16eac424e77" category="list-text">プラグインを無効にします。</block>
@@ -1224,7 +1220,6 @@
   <block id="a4233200da50a08b295311036bb03ac1" category="section-title">非推奨</block>
   <block id="de6284c149d2e011da3909f1ef2af627" category="paragraph">Trident REST インターフェイスは、 127.0.0.1 または [::1] アドレスでのみリスンおよびサービスを提供できます</block>
   <block id="cdb544a92bee555749f43046d53ef34e" category="admonition">v21.10.0 リリースには、ノードが削除されてから Kubernetes クラスタに再度追加されたときに、 Trident コントローラを CrashLoopBackOff 状態にすることができる問題があります。この問題は、 v21.10.1 (GitHub 問題 669) で修正されています。</block>
-  <block id="cd1bf2431d703fd3c62a278b9c812d56" category="list-text">GCP CVS バックエンドでボリュームをインポートする際の競合状態が修正され、インポートに失敗することがありました。</block>
   <block id="8e1e1dad95de3dc781f25f58483acdf3" category="list-text">ノードを削除してから Kubernetes クラスタ（ GitHub 問題 669 ）に再度追加するときに、 Trident コントローラを CrashLoopBackOff 状態にする問題を修正しました。</block>
   <block id="d7c32cb5ff2be4aaff3a8eaea9d18e0d" category="list-text">SVM 名を指定しなかった場合に問題が検出されないという問題を修正しました（ GitHub 問題 612 ）。</block>
   <block id="94912f7fb206038e8527957b44dfbf25" category="paragraph">すべての Trident ポッドが再起動されます。これには数秒かかることがあります。これを確認するには 'kubectl get pod -n trident' の出力の 'age' 列を確認します</block>
@@ -1418,7 +1413,6 @@
   <block id="00ea108f36897d9ed3523b970b09e6ea" category="list-text">ONTAP ドライバにTech Previewの自動MetroCluster スイッチオーバー検出機能を追加。（<block ref="0c9c84232975bfb33d3481050e5ef924" category="inline-link-macro-rx"></block>)</block>
   <block id="0b4fe975279063a2d1790cd061a8b8d1" category="list-text">**Kubernetes：**サポートされる最小Kubernetes数が1.19に更新されました。</block>
   <block id="108e9d089b04380952a04c1021cdad80" category="list-text">バックエンド構成では、単一の構成で複数の認証タイプを使用できなくなりました。</block>
-  <block id="de278730ee66ed696db3f71d20aa30a5" category="list-text">AWS CVSドライバ（22.04以降で廃止）が削除されました。</block>
   <block id="16cbbf51150ac75556b3850ff4a5a013" category="list-text">ノードのポッドから不要なSYS_Admin機能を削除。</block>
   <block id="9f0be62f4bbebd42af8782e0151af649" category="list-text">nodeprepを単純なホスト情報とアクティブなサービス検出に減らし、作業者ノードでNFS / iSCSIサービスが利用可能になったことをベストエフォートで確認します。</block>
   <block id="5b6cf869265c13af8566f192b4ab3d2a" category="section-title">ドキュメント</block>
@@ -1751,7 +1745,6 @@
   <block id="80a9d5ab26eec41d6d6967415e991c91" category="list-text">LUKS暗号化ボリュームの拡張のサポートが追加されました。</block>
   <block id="1e209dc1ac5964d0a9b1f9c2e9f2fc83" category="list-text">Kubernetes：LUKS暗号化ボリュームのクレデンシャルローテーションのサポートを追加しました。</block>
   <block id="8ce5e316405255bac435287fc5b61f0e" category="list-text">SMBボリュームの使用時のNTFS権限のサポートが追加されました。</block>
-  <block id="e67f9f12d1f7c510d94da478c87b7d19" category="list-text">CVSサービスレベルを使用したGCPボリュームのストレージプールのサポートが追加されました。</block>
   <block id="493569102442ea9186ac1061bb527388" category="list-text">FlexGroupをONTAP-NAS-flexgroupストレージドライバで作成する際のflexgroupAggregateListのオプション使用がサポートされるようになりました。</block>
   <block id="c26c6c796afe3b5c10e0c830715daf3a" category="list-text">すべてのONTAP NASストレージドライバに対してデータLIFの更新を有効にしました。</block>
   <block id="56f71deb4744b8ffc7a92bde36d3f4d4" category="list-text">Trident DeploymentとDemonSetの命名規則を更新し、ホストノードOSを反映させました。</block>
@@ -2380,7 +2373,6 @@ SMB</block>
   <block id="302e5f91d375f03821f8fd6340563539" category="list-text">Azure NetApp Filesドライバが複数のエクスポートルールを含むボリュームのクローンを作成できない問題を修正しました問題。</block>
   <block id="1d61f4e1411b6940bc918fb56346f64d" category="list-text">リソース名の重複を許可し、操作を単一の場所に制限するためのAzure NetApp Filesドライバを修正しました。</block>
   <block id="409ee85d2342bf416b29a45a7b9c4e59" category="list-text">Azure NetApp Filesボリュームに「unixPermissions」オプションがサポートされるようになりました。（<block ref="b2ee1a79cce917ad1d60b3bec442914a" category="inline-link-macro-rx"></block>)</block>
-  <block id="9f65455ce006fe56e7588e4e14f1edb8" category="paragraph">サービスクラスをエミュレートするための仮想プールを設計できます。Cloud Volume Service for Azure NetApp Files の仮想プール実装を使用して、さまざまなサービスクラスをセットアップする方法を見ていきましょう。Azure NetApp Filesバックエンドには、異なるパフォーマンスレベルを表す複数のラベルを設定します。設定<block ref="28277e44c5db61612accdf326d137e96" prefix=" " category="inline-code"></block> 適切なパフォーマンスレベルを考慮し、各ラベルの下にその他の必要な側面を追加します。次に、異なる仮想プールにマッピングするさまざまなKubernetesストレージクラスを作成します。を使用する<block ref="bed471c4a88e25ac9a7e4a7b980700a8" prefix=" " category="inline-code"></block> 各StorageClassは、ボリュームのホストに使用できる仮想プールを呼び出します。</block>
   <block id="42f3b65b98b18c792b7b5534e40d2646" category="section-title">FSx for ONTAPドライバの詳細</block>
   <block id="629ac35dda697ad18f8fef7094213871" category="list-text">以前のバージョンのTridentにダウングレードする場合は、<block ref="ac8650577d1b744589a6a11b60ac38c7" prefix=" " category="inline-code"></block> Tridentを削除するコマンド。必要なをダウンロードします<block ref="f3d78353f8dac3e49bbefeb5f6a2383b" category="inline-link-rx"></block> を使用してをインストールします<block ref="430bf77bee6c59d385d4194f84c21b16" prefix=" " category="inline-code"></block> コマンドを実行します</block>
   <block id="4f5dbc74e3448e08fe0e7bfd62876fc8" category="open-title">Trident オペレータ</block>
@@ -7995,4 +7987,18 @@ QoS ポリシーグループはバックエンドまたはストレージプー�
   <block id="eaae9d7fbb5cf5596f8f4c6888d4107b" category="paragraph">新しく作成した20 MiBのPVCを1 GiBに拡張するには、PVCを編集して<block ref="02b011e6fe36e26e5f7365ba08bf5a48" prefix=" " category="inline-code"></block>を<block ref="a8b5be68fb4198e14dac774ac7a15245" prefix=" " category="inline-code"></block>に設定します：</block>
   <block id="84fdaed8acf710e65d17ed9222d1cd23" category="admonition">Tridentのヘルプが必要な場合は、<block ref="1d41e2024c69110ad6054ffc785ca8e0" prefix=" " category="inline-code"></block>を実行してサポートバンドルを作成してください。バンドルをサポートケースに添付するか、NetAppサポート担当者に提供してください。ケースをオープンするには、<block ref="2e71e7d789b531664ff64122fb0c323d" category="inline-link-macro-rx"></block>にお問い合わせください。</block>
   <block id="19e01c608dc83c4f2383225028d58d5a" category="paragraph">Helmインストール後にTridentとそのCRDを完全に削除するには：</block>
+  <block id="cc96840dfe950e7ef1b52b17a48baf32" category="doc">Trident for Docker：ログを収集する</block>
+  <block id="0e44d5d539fb2242a9b7a56a1f1f25f7" category="doc">Trident for Docker：既知の問題と制限事項</block>
+  <block id="eb3bc200466be0f97a892f723cab38d4" category="doc">Docker向けTridentを展開するための前提条件</block>
+  <block id="70d647785637d5dc21d0e8810c99dc39" category="doc">Trident for Docker：ストレージ構成オプション</block>
+  <block id="f3e27f58e5295f365ec1424bcb02d835" category="doc">Docker向けTrident：ドライバ固有のボリュームオプション</block>
+  <block id="89abca78787157d4829fa1d30ec6e36f" category="doc">Trident for Docker：ボリュームの操作</block>
+  <block id="68d3b22dd51a9fe57a6831c9334da34a" category="paragraph">サービスクラスをエミュレートする仮想プールを設計することは可能です。Azure NetApp Filesでさまざまなサービスクラスを作成するには、異なるパフォーマンスレベルを表す複数のラベルを使用してバックエンドを設定します。<block ref="28277e44c5db61612accdf326d137e96" prefix=" " category="inline-code"></block>アスペクトを適切なパフォーマンスレベルに設定し、必要な他のアスペクトを各ラベルに追加します。次に、仮想プールにマッピングするKubernetes StorageClassesを作成します。<block ref="bed471c4a88e25ac9a7e4a7b980700a8" prefix=" " category="inline-code"></block>フィールドを使用して、ボリュームをホストできる仮想プールを指定します。</block>
+  <block id="7b584790d6823b5f215b483cba85f4d8" category="doc">Trident Kubernetesの概念</block>
+  <block id="606d97cf751af164cfae70d82db71f00" category="doc">Tridentコマンドラインオプション</block>
+  <block id="f101109cf3dd9bd34d80873dcd5fcac4" category="list-text">サービスレベルが異なるGoogle Cloudボリュームのストレージプールに対するサポートを追加しました。</block>
+  <block id="7fbd61ff0dc5b023595dc8a4d2ef7436" category="list-text">従来のAWSクラウドボリュームドライバ（バージョン22.04で非推奨）は削除されました。</block>
+  <block id="5b3fb0e0d0212be4b296a8f6cfdad2f1" category="list-text">Google Cloudストレージバックエンドでボリュームのインポートが失敗する可能性のある、潜在的な競合状態を修正しました。</block>
+  <block id="73b6612465559f0876c62fb15153f7d2" category="list-text">Google Cloudのパフォーマンスサービスレベルボリュームでの<block ref="c005e78d4bd808038335c32dd84cf7da" prefix=" " category="inline-code"></block>オプションのサポートを追加しました。</block>
+  <block id="9b088daa842268b5f75bc5ec5bfae827" category="list-text">Google Cloud 上で、600 GiB から 1 TiB の範囲のスケール最適化ボリュームのサポートを追加しました。</block>
 </blocks>
